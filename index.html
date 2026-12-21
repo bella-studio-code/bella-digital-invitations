@@ -9,780 +9,501 @@
 <meta property="og:image" content="https://vd159817.github.io/c_portafolio/imagenes_index/preview.png">
 <meta property="og:url" content="https://vd159817.github.io/c_portafolio/">
 <meta property="og:type" content="website">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bella Invitaciones">
-<meta name="twitter:description" content="Invitaciones digitales personalizadas para tus eventos especiales.">
-<meta name="twitter:image" content="https://vd159817.github.io/c_portafolio/imagenes_index/preview.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --gold: #c9a84c;
-    --gold-light: #e8d5a3;
-    --gold-pale: #f7f0de;
-    --rose: #d4a0a0;
-    --cream: #fdf8f2;
-    --dark: #2d2318;
-    --text: #4a3728;
-    --text-light: #7a6555;
-  }
+:root {
+  --gold: #c9a84c;
+  --gold-deep: #b8923a;
+  --gold-dark: #7d5f1a;
+  --gold-light: #e8d5a3;
+  --cream: #fdf8f2;
+  --dark: #2d2318;
+  --text: #4a3728;
+  --text-light: #7a6555;
+  --glass: rgba(255, 255, 255, 0.38);
+  --glass-strong: rgba(255, 255, 255, 0.55);
+  --glass-edge: rgba(255, 255, 255, 0.6);
+}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html { background: var(--cream); }
+body {
+  font-family: 'Lato', sans-serif; color: var(--text);
+  background: var(--cream); overflow-x: hidden;
+  position: relative; isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
 
-  html { scroll-behavior: smooth; }
+/* ── FONDO ── */
+.bg-layer {
+  position: absolute; inset: 0; z-index: -3;
+  background: url('imagenes_index/fondo.png') center/cover no-repeat;
+}
+.bg-overlay {
+  position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(160deg, rgba(253,248,242,0.78), rgba(247,226,224,0.5) 55%, rgba(247,240,222,0.7));
+}
+.morph {
+  position: absolute; pointer-events: none;
+  width: 70vmax; height: 70vmax; opacity: 0.5; filter: blur(28px);
+}
+.morph.m1 { top: -22vmax; left: -22vmax; }
+.morph.m2 { bottom: -26vmax; right: -24vmax; opacity: 0.4; }
 
-  body {
-    font-family: 'Lato', sans-serif;
-    color: var(--text);
-    background: var(--cream);
-    overflow-x: hidden;
-  }
+/* ── DESTELLOS ── */
+.fx { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.sparkle-container { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sparkle {
+  position: absolute; top: -24px; border-radius: 50%;
+  background: radial-gradient(circle, #fffbe6 0%, #f3d98a 45%, rgba(201,168,76,0) 70%);
+  box-shadow: 0 0 6px rgba(255, 244, 190, 0.9);
+  animation: fall linear infinite, sway ease-in-out infinite alternate;
+  opacity: 0;
+}
+.sparkle.white {
+  background: radial-gradient(circle, #ffffff 0%, #fff8e6 45%, rgba(255,255,255,0) 70%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+}
+@keyframes fall {
+  0%   { transform: translateY(-24px) rotate(0deg) scale(0.4); opacity: 0; }
+  10%  { opacity: 1; }
+  85%  { opacity: 0.7; }
+  100% { transform: translateY(110vh) rotate(260deg) scale(0.8); opacity: 0; }
+}
+@keyframes sway { from { margin-left: -14px; } to { margin-left: 14px; } }
 
-  /* ── BACKGROUND ── */
-  .bg-layer {
-    position: fixed; inset: 0; z-index: -2;
-    background: url('imagenes_index/fondo.png') center/cover no-repeat;
-  }
-  .bg-overlay {
-    position: fixed; inset: 0; z-index: -1;
-    background: rgba(253, 248, 242, 0.88);
-  }
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 6vw;
+  background: rgba(255, 252, 247, 0.45);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgba(201,168,76,0.22);
+}
+.logo { display: flex; align-items: center; text-decoration: none; color: var(--dark); }
+.logo img { height: 40px; width: auto; display: block; }
+nav ul { list-style: none; display: flex; align-items: center; gap: 10px; }
+nav .pill {
+  display: inline-block; text-decoration: none;
+  font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-light);
+  border: 1px solid rgba(201,168,76,0.4); border-radius: 999px;
+  padding: 8px 18px; background: rgba(255,255,255,0.3);
+  transition: border-color .3s, color .3s, background .3s;
+}
+nav .pill:hover { border-color: var(--gold); color: var(--gold); }
+nav .pill[aria-current="page"] {
+  background: rgba(232,213,163,0.45); color: var(--gold); border-color: var(--gold);
+  font-weight: 700;
+}
+nav .pill.buy {
+  color: var(--gold); border-color: rgba(201,168,76,0.7);
+  animation: goldShift 6s ease-in-out infinite alternate;
+}
+@keyframes goldShift {
+  from { color: #c9a84c; border-color: rgba(201,168,76,0.6); }
+  to   { color: #b8923a; border-color: rgba(184,146,58,0.9); }
+}
 
-  /* ── DESTELLOS ── */
-  .sparkle-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .sparkle {
-    position: absolute;
-    top: -20px;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #fff8cc, #c9a84c80);
-    animation: fall linear infinite;
-    opacity: 0;
-  }
-  @keyframes fall {
-    0%   { transform: translateY(-20px) scale(0); opacity: 0; }
-    10%  { opacity: 1; }
-    90%  { opacity: 0.6; }
-    100% { transform: translateY(110vh) scale(0.3); opacity: 0; }
-  }
+/* ── BOTÓN ÚNICO (dorado, minimal) ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  text-decoration: none; border-radius: 999px; padding: 9px 20px;
+  font-size: 0.68rem; letter-spacing: 0.13em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+  box-shadow: 0 4px 12px rgba(201,168,76,0.25);
+  transition: box-shadow .3s;
+}
+.btn:hover { box-shadow: 0 8px 20px rgba(201,168,76,0.35); }
 
-  /* ── NAV ── */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 6vw;
-    background: rgba(253, 248, 242, 0.92);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--gold-light);
-  }
-  .logo {
-    display: flex; align-items: center; text-decoration: none;
-  }
-  .logo-icon {
-    width: 34px; height: 34px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .logo-icon svg { width: 32px; height: 32px; }
-  /* card image covers */
-  .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  /* card link buttons row */
-  .card-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .card-link-preview {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
-    background: var(--gold); color: #fff;
-    padding: 7px 14px; border-radius: 2px; text-decoration: none;
-    transition: background .3s, transform .2s;
-  }
-  .card-link-preview:hover { background: var(--dark); transform: translateY(-1px); }
-  /* contact flow */
-  .contact-flow { display: flex; flex-direction: column; gap: 20px; align-items: center; width: 100%; }
-  .contact-step-label {
-    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 6px; text-align: center;
-  }
-  .contact-reminder {
-    background: rgba(201,168,76,0.08); border: 1px solid var(--gold-light);
-    border-radius: 4px; padding: 14px 20px; text-align: center;
-    font-size: 0.83rem; color: var(--text-light); line-height: 1.7; font-weight: 300;
-    max-width: 420px;
-  }
-  .contact-reminder strong { color: var(--gold); }
-  .btn-form-cta {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--dark); color: #fff;
-    padding: 16px 36px; border-radius: 2px;
-    text-decoration: none; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase;
-    transition: background .3s, transform .2s, box-shadow .3s;
-    box-shadow: 0 4px 18px rgba(45,35,24,0.2);
-  }
-  .btn-form-cta:hover { background: var(--gold); transform: translateY(-2px); }
+/* Rebote al tocar */
+.jumpy.jump { animation: jump .55s cubic-bezier(.3,1.5,.5,1); }
+@keyframes jump {
+  0%   { transform: scale(1); }
+  30%  { transform: translateY(-8px) scale(1.04); }
+  60%  { transform: translateY(2px) scale(0.98); }
+  100% { transform: translateY(0) scale(1); }
+}
 
-  nav ul { list-style: none; display: flex; gap: 32px; }
-  nav a { text-decoration: none; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-light); transition: color .3s; }
-  nav a:hover { color: var(--gold); }
+/* ── HERO / CABECERA ── */
+.hero {
+  min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 80px 6vw 60px;
+}
+.page-head { text-align: center; padding: 64px 6vw 28px; }
+.hero-ornament { color: var(--gold); font-size: 1.1rem; letter-spacing: 0.5em; margin-bottom: 20px; opacity: 0.75; }
+.hero h1, .page-title {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300; font-style: italic;
+  color: var(--dark); line-height: 1.12;
+}
+.hero h1 { font-size: clamp(2.6rem, 6.5vw, 4.8rem); margin-bottom: 24px; }
+.hero h1 em {
+  background: linear-gradient(120deg, #b8923a, #c9a84c 40%, #d4a0a0 80%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.page-title { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 10px; }
+.hero p, .lead { max-width: 540px; font-size: 1rem; line-height: 1.8; color: var(--text-light); font-weight: 300; }
+.eyebrow {
+  font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+}
 
-  .nav-cta {
-    background: var(--gold); color: #fff !important;
-    padding: 8px 18px; border-radius: 2px;
-    transition: background .3s, transform .2s !important;
-  }
-  .nav-cta:hover { background: var(--dark) !important; transform: translateY(-1px); }
+/* ── SECCIONES ── */
+section { padding: 60px 6vw; position: relative; scroll-margin-top: 80px; }
+.section-title {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 300; font-style: italic; text-align: center; color: var(--dark); margin-bottom: 12px;
+}
+.section-sub { text-align: center; color: var(--text-light); font-size: 0.92rem; font-weight: 300; margin-bottom: 44px; }
 
-  /* ── HERO ── */
-  .hero {
-    min-height: 90vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 80px 6vw 60px;
-    position: relative;
-  }
-  .hero-ornament { color: var(--gold-light); font-size: 1.4rem; letter-spacing: 0.5em; margin-bottom: 20px; opacity: 0.8; }
-  .hero h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.8rem, 7vw, 5rem);
-    font-weight: 300; font-style: italic;
-    color: var(--dark); line-height: 1.15;
-    margin-bottom: 24px;
-  }
-  .hero h1 em { color: var(--gold); font-style: italic; }
-  .hero p {
-    max-width: 560px; font-size: 1rem; line-height: 1.85;
-    color: var(--text-light); margin-bottom: 40px; font-weight: 300;
-  }
-  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .btn-primary {
-    background: var(--gold); color: #fff;
-    padding: 14px 36px; border-radius: 2px;
-    text-decoration: none; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
-    transition: background .3s, transform .2s, box-shadow .3s;
-    box-shadow: 0 4px 18px rgba(201,168,76,0.25);
-  }
-  .btn-primary:hover { background: var(--dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-  .btn-ghost {
-    border: 1px solid var(--gold); color: var(--gold);
-    padding: 13px 36px; border-radius: 2px;
-    text-decoration: none; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
-    transition: all .3s;
-  }
-  .btn-ghost:hover { background: var(--gold); color: #fff; transform: translateY(-2px); }
+/* ── PORTAFOLIO ── */
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px; max-width: 1100px; margin: 0 auto;
+}
+.card {
+  background: var(--glass); backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--glass-edge); border-radius: 18px; overflow: hidden; cursor: pointer;
+  box-shadow: 0 8px 30px rgba(85,64,27,0.06); transition: transform .35s, box-shadow .35s;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(201,168,76,0.2); }
+.card-img { height: 200px; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
+.card:hover .card-img img { transform: scale(1.05); }
+.card:nth-child(1) .card-img { background: linear-gradient(135deg, #f7ede8, #f0ddd5); }
+.card:nth-child(2) .card-img { background: linear-gradient(135deg, #edf0f7, #d5ddf0); }
+.card:nth-child(3) .card-img { background: linear-gradient(135deg, #edf7ed, #d5f0d5); }
+.card:nth-child(4) .card-img { background: linear-gradient(135deg, #f7f3ed, #f0e9d5); }
+.card:nth-child(5) .card-img { background: linear-gradient(135deg, #f0edf7, #ddd5f0); }
+.card-body { padding: 22px 22px 24px; }
+.card-tag { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-style: italic; font-weight: 400; color: var(--dark); margin-bottom: 8px; }
+.card-desc { font-size: 0.86rem; color: var(--text-light); line-height: 1.7; font-weight: 300; margin-bottom: 18px; }
 
-  /* decorative line */
-  .divider {
-    display: flex; align-items: center; gap: 18px;
-    margin: 60px auto; max-width: 200px;
-  }
-  .divider::before, .divider::after {
-    content: ''; flex: 1; height: 1px; background: var(--gold-light);
-  }
-  .divider-diamond {
-    width: 8px; height: 8px;
-    background: var(--gold); transform: rotate(45deg);
-  }
+/* ── COMPRAR (minimal) ── */
+.steps-row {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  max-width: 900px; margin: 0 auto 40px;
+}
+.step-min {
+  display: block; text-decoration: none; text-align: left;
+  background: var(--glass-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-edge); border-radius: 16px; padding: 20px 22px;
+  box-shadow: 0 8px 26px rgba(85,64,27,0.06);
+  transition: transform .3s;
+}
+.step-min:hover { transform: translateY(-3px); }
+.step-min .n { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; color: var(--gold); line-height: 1; }
+.step-min .t { font-size: 0.95rem; color: var(--dark); margin: 8px 0 4px; font-weight: 400; }
+.step-min .d { font-size: 0.8rem; color: var(--text-light); font-weight: 300; line-height: 1.55; }
+.step-min .go { display: inline-block; margin-top: 10px; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
 
-  /* ── SECCIÓN PORTAFOLIO ── */
-  section { padding: 80px 6vw; position: relative; }
-  .section-label {
-    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--gold); text-align: center; margin-bottom: 12px;
-  }
-  .section-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 300; font-style: italic;
-    text-align: center; color: var(--dark); margin-bottom: 14px;
-  }
-  .section-sub { text-align: center; color: var(--text-light); font-size: 0.95rem; font-weight: 300; margin-bottom: 56px; }
+.note { text-align: center; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: var(--gold); margin-bottom: 40px; }
 
-  .portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 28px; max-width: 1100px; margin: 0 auto;
-  }
+.prices-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+.price-chip {
+  background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-edge); border-radius: 16px; padding: 18px 26px; text-align: center; min-width: 190px;
+}
+.price-chip.featured { border-color: rgba(201,168,76,0.6); }
+.price-chip .k { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.price-chip .v { font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; font-weight: 300; color: var(--dark); line-height: 1; }
+.price-chip .v sup { font-size: 0.9rem; vertical-align: super; }
 
-  .card {
-    background: rgba(255,255,255,0.75);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--gold-light);
-    border-radius: 4px; overflow: hidden;
-    transition: transform .35s, box-shadow .35s;
-    cursor: pointer;
-  }
-  .card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(201,168,76,0.18); }
+.bank {
+  max-width: 480px; margin: 0 auto; background: var(--glass);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-edge); border-radius: 16px; padding: 22px 24px;
+}
+.bank h4 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 1.1rem; color: var(--dark); margin-bottom: 14px; text-align: center; }
+.bank-row {
+  position: relative; cursor: pointer; padding: 10px 2px;
+  border-top: 1px solid rgba(201,168,76,0.2);
+}
+.bank-row:first-of-type { border-top: none; }
+.bank-row .k { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.bank-row .v { font-size: 0.92rem; color: var(--dark); letter-spacing: 0.04em; word-break: break-word; }
+.bank-row.static { cursor: default; }
+.bank-row .v.small { font-size: 0.74rem; color: var(--text-light); font-weight: 300; }
+.copy-toast {
+  position: absolute; top: 50%; right: 0; transform: translateY(-50%);
+  background: var(--dark); color: #fff; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.copy-toast.show { opacity: 1; }
+.mobile-only { display: none; }
 
-  .card-img {
-    height: 200px; width: 100%; overflow: hidden;
-    position: relative; background: var(--gold-pale);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .card-img .placeholder {
-    display: flex; flex-direction: column; align-items: center; gap: 12px;
-  }
-  .card-img .placeholder svg { opacity: 0.4; }
-  .card-img .placeholder span {
-    font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 0.95rem; color: var(--gold); opacity: 0.7;
-  }
-  /* unique color per card */
-  .card:nth-child(1) .card-img { background: linear-gradient(135deg, #f7ede8, #f0ddd5); }
-  .card:nth-child(2) .card-img { background: linear-gradient(135deg, #edf0f7, #d5ddf0); }
-  .card:nth-child(3) .card-img { background: linear-gradient(135deg, #edf7ed, #d5f0d5); }
-  .card:nth-child(4) .card-img { background: linear-gradient(135deg, #f7f3ed, #f0e9d5); }
-  .card:nth-child(5) .card-img { background: linear-gradient(135deg, #f0edf7, #ddd5f0); }
+/* ── CONTACTO (minimal) ── */
+.contact-steps { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.contact-step {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 22px; background: var(--glass-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-edge); border-radius: 16px; box-shadow: 0 8px 26px rgba(85,64,27,0.06);
+}
+.contact-step .n { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-style: italic; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+.contact-step .t { font-size: 0.98rem; color: var(--dark); }
+.contact-step .d { font-size: 0.8rem; color: var(--text-light); font-weight: 300; margin-top: 2px; }
+.contact-phone { text-align: center; margin-top: 36px; font-size: 0.82rem; color: var(--text-light); letter-spacing: 0.08em; }
+.contact-phone a { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--dark); text-decoration: none; font-weight: 600; margin-left: 6px; }
 
-  .card-body { padding: 24px 24px 28px; }
-  .card-tag {
-    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 8px;
-  }
-  .card-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem; font-style: italic; font-weight: 400;
-    color: var(--dark); margin-bottom: 10px;
-  }
-  .card-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.75; font-weight: 300; margin-bottom: 20px; }
-  .card-link {
-    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--gold); text-decoration: none;
-    border-bottom: 1px solid var(--gold-light); padding-bottom: 2px;
-    transition: color .3s, border-color .3s;
-  }
-  .card-link:hover { color: var(--dark); border-color: var(--dark); }
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid rgba(201,168,76,0.25); padding: 28px 6vw; text-align: center;
+  font-size: 0.74rem; letter-spacing: 0.1em; color: var(--text-light);
+  background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+}
 
-  /* ── PROCESO ── */
-  #proceso { background: rgba(247, 240, 222, 0.55); }
+/* ── MÓVIL ── */
+@media (max-width: 767px) {
+  body { font-size: 14px; }
+  nav { padding: 10px 4vw; }
+  nav ul { gap: 6px; }
+  nav .pill { font-size: 0.6rem; letter-spacing: 0.06em; padding: 6px 11px; }
+  .logo img { height: 30px; }
 
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 32px; max-width: 900px; margin: 0 auto 48px;
-    text-align: center;
-  }
-  .step {
-    display: flex; flex-direction: column; align-items: center; gap: 16px;
-    padding: 32px 20px;
-    background: rgba(255,255,255,0.7); border: 1px solid var(--gold-light);
-    border-radius: 4px; transition: transform .3s;
-  }
-  .step:hover { transform: translateY(-4px); }
-  .step-icon {
-    width: 64px; height: 64px; border-radius: 50%;
-    background: var(--gold-pale); border: 1px solid var(--gold-light);
-    display: flex; align-items: center; justify-content: center;
-    transition: background .3s;
-  }
-  .step:hover .step-icon { background: var(--gold); }
-  .step:hover .step-icon svg path,
-  .step:hover .step-icon svg rect,
-  .step:hover .step-icon svg circle,
-  .step:hover .step-icon svg polyline,
-  .step:hover .step-icon svg line { stroke: #fff; }
-  .step-num {
-    font-family: 'Cormorant Garamond', serif; font-size: 0.75rem;
-    letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase;
-  }
-  .step-name {
-    font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-style: italic;
-    color: var(--dark);
-  }
-  .step-desc { font-size: 0.83rem; color: var(--text-light); font-weight: 300; line-height: 1.6; }
+  .hero { min-height: auto; padding: 44px 6vw 34px; }
+  .hero-ornament { font-size: 0.85rem; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); margin-bottom: 14px; line-height: 1.1; }
+  .hero p, .lead { font-size: 0.82rem; line-height: 1.65; }
+  .page-head { padding: 36px 6vw 18px; }
 
-  .delivery-note {
-    text-align: center; font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem; font-style: italic; color: var(--gold);
-    margin-bottom: 48px;
-  }
+  section { padding: 40px 6vw; }
+  .section-title { font-size: clamp(1.5rem, 6.5vw, 2rem); margin-bottom: 8px; }
+  .section-sub { font-size: 0.8rem; margin-bottom: 26px; }
 
-  /* precios */
-  .prices-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 24px; max-width: 600px; margin: 0 auto;
-  }
-  .price-card {
-    background: rgba(255,255,255,0.8); border: 1px solid var(--gold-light);
-    border-radius: 4px; padding: 32px 28px; text-align: center;
-    transition: transform .3s, box-shadow .3s;
-  }
-  .price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(201,168,76,0.15); }
-  .price-card.featured { border-color: var(--gold); background: rgba(201,168,76,0.06); }
-  .price-type {
-    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 10px;
-  }
-  .price-amount {
-    font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 300;
-    color: var(--dark); line-height: 1;
-  }
-  .price-amount sup { font-size: 1.2rem; vertical-align: super; }
-  .price-detail { font-size: 0.83rem; color: var(--text-light); margin-top: 12px; line-height: 1.65; font-weight: 300; }
+  .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card { border-radius: 14px; display: flex; flex-direction: column; }
+  .card:hover { transform: none; }
+  .card-img { height: 120px; }
+  .card-body { padding: 11px; display: flex; flex-direction: column; flex: 1; }
+  .card-tag { font-size: 0.52rem; letter-spacing: 0.12em; margin-bottom: 4px; }
+  .card-title { font-size: 1rem; margin-bottom: 4px; }
+  .card-desc { font-size: 0.68rem; line-height: 1.5; margin-bottom: 10px; }
+  .card-body .btn { width: 100%; font-size: 0.56rem; padding: 7px 6px; letter-spacing: 0.06em; }
 
-  /* ── CONTACTO ── */
-  #contacto { text-align: center; }
-  .contact-card {
-    max-width: 540px; margin: 0 auto;
-    background: rgba(255,255,255,0.75); border: 1px solid var(--gold-light);
-    border-radius: 4px; padding: 56px 40px;
-  }
-  .whatsapp-btn {
-    display: inline-flex; align-items: center; gap: 12px;
-    background: #25D366; color: #fff;
-    padding: 16px 36px; border-radius: 2px;
-    text-decoration: none; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
-    transition: background .3s, transform .2s, box-shadow .3s;
-    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
-    margin-top: 28px;
-  }
-  .whatsapp-btn:hover { background: #1da855; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.35); }
+  .steps-row { grid-template-columns: 1fr; gap: 14px; }
+  .step-min { padding-top: 12px; display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; align-items: start; }
+  .step-min .n { grid-row: span 3; font-size: 1.3rem; }
+  .step-min .t { margin: 0; font-size: 0.9rem; }
+  .step-min .d { font-size: 0.74rem; }
+  .step-min .go { margin-top: 6px; font-size: 0.6rem; }
+  .note { font-size: 0.95rem; margin-bottom: 28px; }
+  .prices-row { gap: 10px; margin-bottom: 26px; }
+  .price-chip { min-width: 0; flex: 1; padding: 14px 10px; }
+  .price-chip .v { font-size: 1.7rem; }
+  .bank { padding: 16px 14px; }
+  .copy-toast { font-size: 0.5rem; }
+  .mobile-only { display: inline-flex; margin-top: 18px; }
 
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--gold-light);
-    padding: 32px 6vw; text-align: center;
-    font-size: 0.78rem; letter-spacing: 0.1em; color: var(--text-light);
-  }
-  footer .footer-logo {
-    font-family: 'Cormorant Garamond', serif; font-style: italic;
-    font-size: 1.1rem; color: var(--gold); margin-bottom: 8px;
-  }
+  .contact-step { padding: 14px 14px; }
+  .contact-step .n { font-size: 1.4rem; }
+  .contact-step .t { font-size: 0.88rem; }
+  .contact-step .d { font-size: 0.72rem; }
+  .contact-step { flex-direction: column; align-items: stretch; gap: 12px; }
+  .contact-step .btn { width: 100%; font-size: 0.66rem; padding: 10px 12px; }
+  .contact-phone a { font-size: 1.1rem; }
 
-  /* ── COPY TOAST ── */
-  .copy-toast {
-    position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
-    background: var(--dark); color: #fff;
-    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
-    padding: 4px 10px; border-radius: 2px;
-    opacity: 0; pointer-events: none;
-    transition: opacity .3s;
-  }
-  .copy-toast.show { opacity: 1; }
+  footer { padding: 20px 6vw; font-size: 0.62rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sparkle-container, .morph { display: none; }
+  .jumpy.jump, nav .pill.buy { animation: none; }
+}
 
-  /* ── HAMBURGER ── */
-  .hamburger {
-    display: none; flex-direction: column; gap: 5px;
-    cursor: pointer; background: none; border: none; padding: 4px;
-  }
-  .hamburger span {
-    display: block; width: 22px; height: 1.5px;
-    background: var(--gold); transition: all .3s;
-  }
-  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+/* Dorado más oscuro y en negrita para legibilidad */
+.eyebrow, .step-min .n, .step-min .go, .note, .contact-step .n, .bank-row .k, .price-chip .k {
+  color: var(--gold-dark); font-weight: 700;
+}
 
-  .mobile-menu {
-    display: flex; flex-direction: column; align-items: center; gap: 0;
-    background: rgba(253, 248, 242, 0.97);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--gold-light);
-    padding: 0;
-    position: sticky; top: 57px; z-index: 99;
-    max-height: 0; overflow: hidden;
-    transition: max-height .35s ease, padding .35s;
-  }
-  .mobile-menu.open { max-height: 320px; padding: 12px 0 20px; }
-  .mobile-menu a {
-    display: block; width: 100%; text-align: center;
-    padding: 12px 24px;
-    font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--text-light); text-decoration: none;
-    transition: color .3s, background .3s;
-  }
-  .mobile-menu a:hover { color: var(--gold); background: rgba(201,168,76,0.06); }
-  .mobile-menu .nav-cta {
-    margin: 8px 24px 0; border-radius: 2px;
-    color: #fff !important; background: var(--gold);
-  }
-  @media (min-width: 641px) { .mobile-menu { display: none !important; } }
+/* Nombre de la marca junto al logo */
+.brand-text {
+  font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400;
+  font-size: 1.2rem; color: var(--dark); margin-left: 10px; white-space: nowrap; letter-spacing: 0.02em;
+}
+@media (max-width: 767px) {
+  .brand-text { font-size: 0.95rem; margin-left: 7px; }
+}
 
-  /* ── HERO BRAND ── */
-  .hero-brand {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic; font-weight: 300;
-    font-size: 0.95rem; letter-spacing: 0.22em;
-    color: var(--gold); opacity: 0.75;
-    margin-bottom: 10px;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 640px) {
-    nav ul { display: none; }
-    .hamburger { display: flex; }
-    .hero { min-height: 80vh; padding-top: 60px; }
-    .contact-card { padding: 40px 24px; }
-  }
 </style>
 </head>
-<body>
+<body data-page="portafolio">
 
-<!-- Background -->
-<div class="bg-layer"></div>
-<div class="bg-overlay"></div>
-
-<!-- Sparkles -->
-<div class="sparkle-container" id="sparkles"></div>
-
-<!-- NAV -->
 <nav>
-  <a href="#" class="logo" aria-label="Bella Invitaciones — Inicio">
-    <div class="logo-icon">
-      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="3" y="8" width="30" height="20" rx="2" stroke="#c9a84c" stroke-width="1.5"/>
-        <path d="M3 10 L18 21 L33 10" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-        <path d="M18 4 L18 8 M14 5.5 L16 8 M22 5.5 L20 8" stroke="#e8d5a3" stroke-width="1" stroke-linecap="round"/>
-      </svg>
-    </div>
-  </a>
+  <a href="index.html" class="logo" aria-label="Inicio"><img src="00_principal/logo.png" alt="Bella Invitaciones"></a>
   <ul>
-    <li><a href="#portafolio">Portafolio</a></li>
-    <li><a href="#proceso">Proceso</a></li>
-    <li><a href="#contacto">Contacto</a></li>
-    <li><a href="https://forms.gle/5WPtxy6Yzu1N7ZnW7" target="_blank" class="nav-cta">Ordenar</a></li>
+    <li><a href="index.html" class="pill jumpy" data-page="portafolio">Portafolio</a></li>
+    <li><a href="00_principal/comprar.html" class="pill buy jumpy" data-page="comprar">Comprar</a></li>
   </ul>
-  <button class="hamburger" id="hamburger" aria-label="Menú">
-    <span></span><span></span><span></span>
-  </button>
 </nav>
 
-<!-- Mobile menu -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#portafolio">Portafolio</a>
-  <a href="#proceso">Proceso</a>
-  <a href="#contacto">Contacto</a>
-  <a href="https://forms.gle/5WPtxy6Yzu1N7ZnW7" target="_blank" class="nav-cta">Ordenar</a>
-</div>
-
-<!-- HERO -->
 <section class="hero">
   <div class="hero-ornament">✦ &nbsp;&nbsp; ✦ &nbsp;&nbsp; ✦</div>
-  <p class="hero-brand">BELLA · INVITACIONES </p>
   <h1>Que cada detalle<br><em>cuente tu historia</em></h1>
   <p>Haz que tu día especial sea inolvidable con nuestras invitaciones elegantes y personalizadas. Entrega rápida y proceso simple para que solo disfrutes del momento.</p>
-  <div class="hero-btns">
-    <a href="#portafolio" class="btn-primary">Ver Portafolio</a>
-    <a href="#proceso" class="btn-ghost">Proceso de Compra</a>
-    <a href="#precios" class="btn-ghost">Datos para Transferencia</a>
-  </div>
 </section>
 
-<!-- PORTAFOLIO -->
-<section id="portafolio">
-  <p class="section-label">✦ Colección</p>
+<section id="portafolio" style="padding-top:20px;">
+  <p class="eyebrow" style="text-align:center;">Colección</p>
   <h2 class="section-title">Nuestras Invitaciones</h2>
   <p class="section-sub">Cada diseño creado con amor, para momentos que se recuerdan siempre.</p>
 
   <div class="portfolio-grid">
-    <!-- Bodas -->
-    <div class="card"
-     onclick="window.location.href='2_boda/boda.html'"
-     style="cursor:pointer;">      <div class="card-img">
-        <img src="imagenes_index/a.jpg" alt="Invitación de Boda">
-      </div>
+    <div class="card jumpy" onclick="location.href='2_boda/boda.html'">
+      <div class="card-img"><img src="imagenes_index/a.jpg" alt="Invitación de Boda"></div>
       <div class="card-body">
-        <p class="card-tag">✦ BODAS</p>
+        <p class="card-tag">Bodas</p>
         <h3 class="card-title">Amor Eterno</h3>
-        <p class="card-desc">Invitaciones digitales elegantes y completamente personalizadas. Comparte con tus invitados con un solo link, sin complicaciones.</p>
-        <div class="card-links">
-          <a href="2_boda/boda.html" class="card-link-preview">Ver diseños →</a>
-        </div>
+        <p class="card-desc">Invitaciones digitales elegantes y completamente personalizadas. Comparte con tus invitados con un solo link.</p>
+        <a href="2_boda/boda.html" class="btn">Ver diseños →</a>
       </div>
     </div>
 
-    <!-- XV Años -->
-    <div class="card"
-     onclick="location.href='5_xv/xv.html'"
-     style="cursor:pointer;">      <div class="card-img">
-        <img src="imagenes_index/b.jpg" alt="Invitación XV Años">
-      </div>
+    <div class="card jumpy" onclick="location.href='5_xv/xv.html'">
+      <div class="card-img"><img src="imagenes_index/b.jpg" alt="Invitación XV Años"></div>
       <div class="card-body">
-        <p class="card-tag">✦ XV Años</p>
+        <p class="card-tag">XV Años</p>
         <h3 class="card-title">Quinceañera</h3>
-        <p class="card-desc">Invitaciones digitales llenas de brillo y feminidad. Personaliza colores, flores y el mensaje especial para la protagonista del festejo.</p>
-        <div class="card-links">
-          <a href="5_xv/xv.html" class="card-link-preview">Ver diseños →</a>
-        </div>
+        <p class="card-desc">Invitaciones digitales llenas de brillo y feminidad. Personaliza colores, flores y el mensaje especial.</p>
+        <a href="5_xv/xv.html" class="btn">Ver diseños →</a>
       </div>
     </div>
 
-    <!-- Bautizos -->
-    <div class="card"
-     onclick="location.href='1_bautizo/bautizo.html'"
-     style="cursor:pointer;">      <div class="card-img">
-        <img src="imagenes_index/c.jpg" alt="Invitación de Bautizo">
-      </div>
+    <div class="card jumpy" onclick="location.href='1_bautizo/bautizo.html'">
+      <div class="card-img"><img src="imagenes_index/c.jpg" alt="Invitación de Bautizo"></div>
       <div class="card-body">
-        <p class="card-tag">✦ Bautizos</p>
+        <p class="card-tag">Bautizos</p>
         <h3 class="card-title">Primer Milagro</h3>
-        <p class="card-desc">Delicadas invitaciones digitales con motivos angelicales o florales. Compártelas al instante con toda tu familia y amigos.</p>
-        <div class="card-links">
-          <a href="1_bautizo/bautizo.html" class="card-link-preview">Ver diseños →</a>
-        </div>
+        <p class="card-desc">Delicadas invitaciones con motivos angelicales o florales. Compártelas al instante con tu familia.</p>
+        <a href="1_bautizo/bautizo.html" class="btn">Ver diseños →</a>
       </div>
     </div>
 
-    <!-- Cumpleaños Infantil -->
-    <div class="card"
-     onclick="location.href='3_cumple/cumple.html'"
-     style="cursor:pointer;">
-      <div class="card-img">
-        <img src="imagenes_index/d.jpg" alt="Cumpleaños Infantil">
-      </div>
+    <div class="card jumpy" onclick="location.href='3_cumple/cumple.html'">
+      <div class="card-img"><img src="imagenes_index/d.jpg" alt="Cumpleaños Infantil"></div>
       <div class="card-body">
-        <p class="card-tag">✦ Cumpleaños</p>
+        <p class="card-tag">Cumpleaños</p>
         <h3 class="card-title">Fiesta Mágica</h3>
-        <p class="card-desc">Invitaciones digitales coloridas y llenas de alegría. Elige la temática favorita del festejado y sorprende a todos los invitados.</p>
-        <div class="card-links">
-          <a href="3_cumple/cumple.html" class="card-link-preview">Ver diseños →</a>
-        </div>
+        <p class="card-desc">Invitaciones coloridas y llenas de alegría. Elige la temática favorita del festejado.</p>
+        <a href="3_cumple/cumple.html" class="btn">Ver diseños →</a>
       </div>
     </div>
 
-    <!-- Graduación -->
-    <div class="card"
-     onclick="location.href='4_graduacion/graduacion.html'"
-     style="cursor:pointer;">
-    <div class="card-img">
-        <img src="imagenes_index/e.png" alt="Invitación de Graduación">
-      </div>
+    <div class="card jumpy" onclick="location.href='4_graduacion/graduacion.html'">
+      <div class="card-img"><img src="imagenes_index/e.png" alt="Invitación de Graduación"></div>
       <div class="card-body">
-        <p class="card-tag">✦ Graduación</p>
+        <p class="card-tag">Graduación</p>
         <h3 class="card-title">Graduación</h3>
-        <p class="card-desc">Celebra este gran logro con una invitación digital elegante y especial. Personalízala para compartir el orgullo de un momento único.</p>
-        <div class="card-links">
-          <a href="4_graduacion/graduacion.html" class="card-link-preview">Ver diseños →</a>
-        </div>
+        <p class="card-desc">Celebra este gran logro con una invitación elegante. Personalízala para compartir el orgullo del momento.</p>
+        <a href="4_graduacion/graduacion.html" class="btn">Ver diseños →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROCESO -->
-<section id="proceso">
-  <p class="section-label">✦ Cómo Funciona</p>
-  <h2 class="section-title">Proceso de Compra</h2>
-  <p class="section-sub">Solo tres pasos sencillos y tu invitación estará lista.</p>
-
-  <div class="steps-grid">
-    <!-- Paso 1 -->
-    <div class="step" style="cursor:pointer;" onclick="window.open('https://forms.gle/5WPtxy6Yzu1N7ZnW7','_blank')">
-      <div class="step-icon">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <rect x="4" y="3" width="20" height="22" rx="2" stroke="#c9a84c" stroke-width="1.5"/>
-          <line x1="8" y1="10" x2="20" y2="10" stroke="#c9a84c" stroke-width="1.2"/>
-          <line x1="8" y1="14" x2="20" y2="14" stroke="#c9a84c" stroke-width="1.2"/>
-          <line x1="8" y1="18" x2="14" y2="18" stroke="#c9a84c" stroke-width="1.2"/>
-        </svg>
-      </div>
-      <p class="step-num">Paso 01</p>
-      <p class="step-name">Envía tus Datos</p>
-      <p class="step-desc">Completa el formulario con los detalles de tu evento para comenzar el diseño de tu invitación.</p>
-      <p class="step-desc">Da clic aquí para ir al formulario</p>
-
-    </div>
-
-    <!-- Paso 2 -->
-    <div class="step" style="cursor:pointer;" onclick="window.open('https://wa.me/6183012070?text=%C2%A1Hola!%20Ya%20envi%C3%A9%20los%20datos%20del%20formulario.','_blank')">
-      <div class="step-icon">
-        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-          <rect x="3" y="6" width="22" height="16" rx="2" stroke="#c9a84c" stroke-width="1.5"/>
-          <path d="M3 11 H25" stroke="#c9a84c" stroke-width="1.5"/>
-          <rect x="7" y="15" width="5" height="3" rx="1" stroke="#c9a84c" stroke-width="1.2"/>
-        </svg>
-      </div>
-      <p class="step-num">Paso 02</p>
-      <p class="step-name">Recibe tu Diseño</p>
-      <p class="step-desc">Preparamos tu invitación personalizada y te enviamos una vista previa para revisión por WhatsApp.</p>
-      <p class="step-desc">Da clic aquí para ir al WhatsApp</p>
-
-    </div>
-
-<!-- Paso 3 -->
-<div class="step" style="cursor:pointer;" onclick="document.getElementById('precios').scrollIntoView({behavior:'smooth'})">
-  <div class="step-icon">
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-      <path d="M5 4 C3 4 2 5 2 7 L2 19 C2 21 3 22 5 22 L10 22 L14 26 L18 22 L23 22 C25 22 26 21 26 19 L26 7 C26 5 25 4 23 4 Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-      <circle cx="9" cy="13" r="1.5" stroke="#c9a84c" stroke-width="1"/>
-      <circle cx="14" cy="13" r="1.5" stroke="#c9a84c" stroke-width="1"/>
-      <circle cx="19" cy="13" r="1.5" stroke="#c9a84c" stroke-width="1"/>
-    </svg>
-  </div>
-
-  <p class="step-num">Paso 03</p>
-  <p class="step-name">Aprueba y Paga</p>
-  <p class="step-desc">
-    Cuando estés completamente satisfecha con el resultado, realiza el pago y tu invitación estará lista para compartir.
-  </p>
-   <p class="step-desc">Da clic aquí para ver los datos bancarios</p>
-
-
-</div>
-
-</div>
-
-<p class="delivery-note" style="color:#8b6b4a; font-style:italic; font-size:1.1rem;">
-  ✦ Entregamos tu diseño en 1–2 días hábiles ✦
-</p>
-
-<p class="section-label" id="precios"
-style="margin-bottom:24px; color:#a67c52;">
-  Pago contraentrega
-</p>
-
-<p class="section-label" id="servicios"
-style="margin-bottom:24px;
-text-transform:none;
-font-style:italic;
-font-size:0.9rem;
-letter-spacing:0.08em;
-color:#8b6b4a;">
-  ✦ No pagas hasta que estés satisfecha con el resultado ✦
-</p>
-
-<div class="prices-grid">
-  <div class="price-card featured">
-    <p class="price-type">Bodas &amp; XV Años</p>
-    <div class="price-amount"><sup>$</sup>300</div>
-  </div>
-
-  <div class="price-card">
-    <p class="price-type">Bautizos &amp; Cumpleaños</p>
-    <div class="price-amount"><sup>$</sup>150</div>
-  </div>
-</div>
-
-  <!-- Datos bancarios -->
-  <div style="max-width:600px;margin:28px auto 0;">
-    <div class="price-card" style="text-align:left;padding:32px 32px;">
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--gold-pale);border:1px solid var(--gold-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
-            <rect x="1" y="7" width="20" height="13" rx="2" stroke="#c9a84c" stroke-width="1.4"/>
-            <path d="M1 11 H21" stroke="#c9a84c" stroke-width="1.4"/>
-            <path d="M4 4 L11 1 L18 4" stroke="#c9a84c" stroke-width="1.4" stroke-linejoin="round"/>
-            <rect x="4" y="14" width="4" height="3" rx="0.5" fill="#c9a84c" opacity="0.5"/>
-          </svg>
-        </div>
-        <div>
-          <p class="price-type" style="margin-bottom:2px;">Datos para Transferencia</p>
-          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;font-weight:700;color:var(--dark);">
-  Nu México · SPEI
-</p>
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:12px;">
-        <div style="background:var(--gold-pale);border-radius:3px;padding:12px 16px;cursor:pointer;position:relative;" onclick="copyToClipboard('Dellaneira Alvarado Hidalgo', this)" title="Clic para copiar">
-          <p style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Beneficiario <span style="font-size:0.6rem;opacity:0.7;font-weight:700;">· clic para copiar</span></p>
-          <p style="font-size:0.95rem;color:var(--dark);font-weight:400;">Dellaneira Alvarado Hidalgo</p>
-          <span class="copy-toast">¡Copiado!</span>
-        </div>
-        <div style="background:var(--gold-pale);border-radius:3px;padding:12px 16px;cursor:pointer;position:relative;" onclick="copyToClipboard('638180000182526477', this)" title="Clic para copiar">
-          <p style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">CLABE Interbancaria <span style="font-size:0.6rem;opacity:0.7;font-weight:700;">· clic para copiar</span></p>
-          <p style="font-size:1rem;color:var(--dark);font-weight:400;letter-spacing:0.06em;font-family:'Lato',sans-serif;">638180000182526477</p>
-          <span class="copy-toast">¡Copiado!</span>
-        </div>
-        <div style="background:rgba(201,168,76,0.06);border:1px dashed var(--gold-light);border-radius:3px;padding:12px 16px;">
-          <p style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">💳 Depósito en tiendas sin tarjeta</p>
-          <p style="font-size:0.78rem;color:var(--text-light);font-weight:300;margin-bottom:6px;">OXXO · Soriana · Kiosko · Chedraui · Farmacias del Ahorro · Waldo's</p>
-          <p style="font-size:1rem;color:var(--dark);font-weight:400;letter-spacing:0.06em;font-family:'Lato',sans-serif;">5101 2526 6833 9469</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section id="contacto">
-  <p class="section-label">✦ Hablemos</p>
-  <h2 class="section-title">¿Lista para empezar?</h2>
-  <p class="section-sub">Contáctanos para comenzar a diseñar la invitación perfecta para ti.</p>
-
-  <div class="contact-card">
-    <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="margin-bottom:18px">
-      <rect x="4" y="12" width="48" height="32" rx="3" stroke="#c9a84c" stroke-width="1.5"/>
-      <path d="M4 16 L28 32 L52 16" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
-    </svg>
-    <h3 style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--dark);margin-bottom:10px;">Diseñemos juntas tu momento</h3>
-    <p style="color:var(--text-light);font-size:0.9rem;font-weight:300;line-height:1.8;margin-bottom:24px;">
-      Sigue estos dos pasos para comenzar tu invitación digital. Es rápido y sencillo.
-    </p>
-
-    <div class="contact-flow">
-      <!-- Paso 1: Formulario -->
-      <div style="width:100%;max-width:420px;">
-        <p class="contact-step-label">① Primero — Envía tus datos</p>
-        <a href="https://forms.gle/5WPtxy6Yzu1N7ZnW7" target="_blank" class="btn-form-cta" style="width:100%;justify-content:center;">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <rect x="2" y="2" width="16" height="16" rx="2" stroke="white" stroke-width="1.5"/>
-            <line x1="5" y1="7" x2="15" y2="7" stroke="white" stroke-width="1.2"/>
-            <line x1="5" y1="10" x2="15" y2="10" stroke="white" stroke-width="1.2"/>
-            <line x1="5" y1="13" x2="10" y2="13" stroke="white" stroke-width="1.2"/>
-          </svg>
-          Haz clic aquí para enviar tus datos
-        </a>
-      </div>
-
-      <!-- Recordatorio -->
-      <div class="contact-reminder">
-        <strong>📋 Importante:</strong> Por favor llena primero el formulario de datos antes de enviarnos mensaje por WhatsApp. Esto nos ayuda a preparar tu invitación más rápido.
-      </div>
-
-      <!-- Paso 2: WhatsApp -->
-      <div style="width:100%;max-width:420px;">
-        <p class="contact-step-label">② Después — Confirma por WhatsApp</p>
-        <a href="https://wa.me/6183012070?text=Hola%2C%20me%20interesan%20las%20invitaciones%20de%3A%20_____________" target="_blank" class="whatsapp-btn" style="width:100%;justify-content:center;">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="white">
-            <path d="M11 1C5.477 1 1 5.477 1 11c0 1.89.525 3.66 1.438 5.168L1 21l5.007-1.414A9.957 9.957 0 0011 21c5.523 0 10-4.477 10-10S16.523 1 11 1zm0 1.5a8.5 8.5 0 110 17 8.5 8.5 0 010-17zm-2.43 4.3c-.18-.004-.37.004-.545.093-.185.093-.48.372-.74.65-.255.278-.51.687-.51 1.147 0 .46.246.918.374 1.1.127.18 1.246 2.024 3.08 2.788 1.532.637 1.835.51 2.167.478.33-.032 1.065-.436 1.215-.857.15-.42.15-.78.105-.857-.045-.076-.165-.12-.345-.21-.18-.09-1.065-.525-1.23-.585-.165-.06-.285-.09-.405.09-.12.18-.464.585-.57.705-.105.12-.21.135-.39.045-.18-.09-.76-.28-1.447-.892-.535-.477-.897-1.065-1.003-1.245-.105-.18-.012-.277.08-.367.08-.08.18-.21.27-.315.09-.105.12-.18.18-.3.06-.12.03-.225-.015-.315-.045-.09-.405-.975-.555-1.335-.147-.35-.297-.302-.405-.307z"/>
-          </svg>
-          Enviar WhatsApp con captura de pago
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p class="footer-logo">Bella Invitaciones</p>
-  <p>Bella Invitaciones © 2026 · Diseño con amor para tus momentos especiales</p>
-</footer>
+<footer>Bella Invitaciones © 2026 · Diseño con amor para tus momentos especiales</footer>
 
 <script>
-  // ── Copy to clipboard ──
-  function copyToClipboard(text, el) {
-    navigator.clipboard.writeText(text).then(() => {
-      const toast = el.querySelector('.copy-toast');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 1800);
-    });
-  }
+// ── Fondo, formas que se transforman y destellos ──
+(function () {
+  // Capas de fondo (imagen y velo)
+  const bg = document.createElement('div');
+  bg.className = 'bg-layer';
+  const veil = document.createElement('div');
+  veil.className = 'bg-overlay';
+  document.body.insertBefore(veil, document.body.firstChild);
+  document.body.insertBefore(bg, document.body.firstChild);
+  // Contenedor de efectos recortado al tamaño de la página
+  const fx = document.createElement('div');
+  fx.className = 'fx';
+  document.body.insertBefore(fx, document.body.firstChild);
 
-  // ── Sparkles generator ──
-  const container = document.getElementById('sparkles');
-  const count = 18;
+  // Formas que se transforman (morphing)
+  const ns = 'http://www.w3.org/2000/svg';
+  const blobs = [
+    {cls: 'm1', id: 'gA', c1: '#e8d5a3', c2: '#d4a0a0', dur: '16s', values: [
+      'M200,60 C300,80 340,180 320,260 C300,340 200,360 120,320 C40,280 50,170 90,110 C120,70 160,50 200,60Z',
+      'M190,40 C310,60 360,190 330,270 C300,350 210,340 140,330 C60,320 30,200 70,120 C100,60 150,30 190,40Z',
+      'M200,60 C300,80 340,180 320,260 C300,340 200,360 120,320 C40,280 50,170 90,110 C120,70 160,50 200,60Z']},
+    {cls: 'm2', id: 'gB', c1: '#f3c9c4', c2: '#c9a84c', dur: '20s', values: [
+      'M200,40 C320,70 350,200 300,300 C250,370 130,350 80,280 C30,210 60,90 120,60 C150,45 175,35 200,40Z',
+      'M210,60 C340,90 330,230 290,300 C240,360 150,370 100,310 C50,250 40,120 110,80 C140,62 180,52 210,60Z',
+      'M200,40 C320,70 350,200 300,300 C250,370 130,350 80,280 C30,210 60,90 120,60 C150,45 175,35 200,40Z']}
+  ];
+  const frag = document.createDocumentFragment();
+  blobs.forEach(b => {
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'morph ' + b.cls);
+    svg.setAttribute('viewBox', '0 0 400 400');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `
+      <defs><radialGradient id="${b.id}" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="${b.c1}" stop-opacity="0.9"/>
+        <stop offset="1" stop-color="${b.c2}" stop-opacity="0"/>
+      </radialGradient></defs>
+      <path fill="url(#${b.id})">
+        <animate attributeName="d" dur="${b.dur}" repeatCount="indefinite" calcMode="spline"
+          keyTimes="0;0.5;1" keySplines="0.4 0 0.2 1;0.4 0 0.2 1"
+          values="${b.values.join(';')}"/>
+      </path>`;
+    frag.appendChild(svg);
+  });
+  fx.appendChild(frag);
+
+  // Destellos que caen de arriba abajo
+  const container = document.createElement('div');
+  container.className = 'sparkle-container';
+  fx.appendChild(container);
+  const count = window.innerWidth < 768 ? 44 : 38;
   for (let i = 0; i < count; i++) {
     const s = document.createElement('div');
-    s.className = 'sparkle';
-    const size = 3 + Math.random() * 6;
+    const white = Math.random() < 0.45;
+    s.className = 'sparkle' + (white ? ' white' : '');
+    const size = 3 + Math.random() * 7;
+    const fall = 7 + Math.random() * 9;
+    // Delay negativo: ya están cayendo al abrir la página
     s.style.cssText = `
       left: ${Math.random() * 100}%;
-      width: ${size}px;
-      height: ${size}px;
-      animation-duration: ${6 + Math.random() * 10}s;
-      animation-delay: ${Math.random() * 12}s;
-    `;
+      width: ${size}px; height: ${size}px;
+      animation-duration: ${fall}s, ${2.5 + Math.random() * 2}s;
+      animation-delay: ${-Math.random() * fall}s, 0s;`;
     container.appendChild(s);
   }
-  // ── Mobile menu ──
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
+})();
+
+// ── Copiar al portapapeles ──
+function copyToClipboard(text, el) {
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = el.querySelector('.copy-toast');
+    if (!toast) return;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
   });
-  mobileMenu.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-    });
+}
+
+// ── Rebote al tocar ──
+document.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.jumpy');
+  if (!el) return;
+  el.classList.remove('jump');
+  void el.offsetWidth;
+  el.classList.add('jump');
+});
+document.addEventListener('animationend', e => {
+  if (e.animationName === 'jump') e.target.classList.remove('jump');
+});
+
+// ── Página activa en el menú ──
+(function () {
+  const page = document.body.dataset.page;
+  document.querySelectorAll('nav .pill[data-page]').forEach(a => {
+    if (a.dataset.page === page) a.setAttribute('aria-current', 'page');
   });
+})();
+
 </script>
 </body>
 </html>
