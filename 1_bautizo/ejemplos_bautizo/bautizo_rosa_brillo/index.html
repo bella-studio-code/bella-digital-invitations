@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bautizo de Rosita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#f7c6d6;
+    --rosa-medio:#eba3bd;
+    --rosa-oscuro:#d8607f;
+    --vino:#8f3f5e;
+    --oro:#e0b96a;
+    --crema:#fff8f3;
+    --texto:#6b4a57;
+    --vidrio-borde:rgba(255,255,255,.75);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cormorant Garamond',Georgia,serif;color:var(--texto);background:var(--crema);overflow-x:hidden}
+
+  /* ---------- Glassmorphism ---------- */
+  .vidrio{
+    background:linear-gradient(145deg, rgba(255,255,255,.55), rgba(255,255,255,.18));
+    backdrop-filter:blur(16px) saturate(170%);
+    -webkit-backdrop-filter:blur(16px) saturate(170%);
+    border:1px solid var(--vidrio-borde);
+    box-shadow:0 18px 50px rgba(190,100,135,.25), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3);
+  }
+
+  /* ---------- Pantalla de inicio ---------- */
+  #apertura{
+    position:fixed;inset:0;z-index:100;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    background:var(--rosa);
+    transition:opacity 1s ease, visibility 1s;
+  }
+  #apertura.oculta{opacity:0;visibility:hidden}
+  #apertura .fondo-ap{
+    position:absolute;inset:-4%;z-index:0;
+    background:url('assets/fondo-portada.jpg') center/cover no-repeat;
+    animation:zoomLento 22s ease-in-out infinite alternate;
+  }
+  #apertura .velo-ap{
+    position:absolute;inset:0;z-index:1;
+    background:radial-gradient(circle at 50% 40%, rgba(255,255,255,.35), rgba(247,198,214,.72) 60%, rgba(233,143,174,.82) 100%);
+  }
+  @keyframes zoomLento{from{transform:scale(1)}to{transform:scale(1.08)}}
+
+  #apertura .pajaros{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+  .pajaro{position:absolute;width:70px;opacity:.85}
+  .pajaro path{fill:none;stroke:#8f5a72;stroke-width:2.2;stroke-linecap:round}
+  .pajaro .ala{transform-origin:center;animation:aleteo .6s ease-in-out infinite alternate}
+  .p1{top:14%;left:-90px;animation:volar 15s linear infinite}
+  .p2{top:70%;left:-90px;width:50px;animation:volar 22s linear infinite 5s}
+  .p3{top:8%;left:-90px;width:40px;animation:volar 19s linear infinite 10s}
+  @keyframes volar{from{transform:translateX(0) translateY(0)}50%{transform:translateX(55vw) translateY(-14px)}to{transform:translateX(115vw) translateY(6px)}}
+  @keyframes aleteo{from{transform:scaleY(1)}to{transform:scaleY(.4)}}
+
+  .tarjeta-ap{
+    position:relative;z-index:3;
+    padding:48px 34px 42px;border-radius:44px;text-align:center;max-width:440px;width:100%;
+  }
+  .tarjeta-ap::before{
+    content:'';position:absolute;inset:12px;border-radius:34px;pointer-events:none;
+    border:1px solid rgba(224,185,106,.85);
+  }
+  .tarjeta-ap .rodar{display:block}
+  .tarjeta-ap .pre-ap{
+    font-family:'Montserrat',sans-serif;letter-spacing:.26em;font-size:11px;text-transform:uppercase;color:var(--vino);font-weight:600;
+  }
+  .tarjeta-ap h2{
+    font-family:'Great Vibes',cursive;font-size:clamp(64px,13vw,100px);line-height:1.1;margin:8px 0 18px;
+    color:var(--rosa-oscuro);text-shadow:0 0 18px rgba(255,255,255,.95),0 2px 0 #fff;
+    animation:latidoTexto 3s ease-in-out infinite;
+  }
+  @keyframes latidoTexto{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .divisor-ap{color:var(--oro);font-size:14px;letter-spacing:.6em;margin-bottom:24px}
+  .btn-abrir{
+    position:relative;overflow:hidden;
+    font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    padding:18px 30px;border-radius:40px;cursor:pointer;border:1px solid #fff;
+    background:linear-gradient(120deg,#e98fae,#d8607f);color:#fff;
+    box-shadow:0 12px 26px rgba(216,96,127,.45);transition:transform .3s;
+  }
+  .btn-abrir::after{
+    content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);
+    transform:skewX(-20deg);animation:reflejo 3s ease-in-out infinite;
+  }
+  @keyframes reflejo{0%{left:-60%}60%,100%{left:130%}}
+  .btn-abrir:hover{transform:translateY(-2px)}
+
+  /* Pantalla de inicio sin tarjeta: solo el texto y el botón sobre la foto */
+  .tarjeta-ap{background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:34px}
+  .tarjeta-ap::before{display:none}
+  .tarjeta-ap .pre-ap{
+    font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(24px,5vw,32px);font-style:italic;font-weight:600;
+    letter-spacing:.02em;text-transform:none;color:var(--vino);line-height:1.35;
+    text-shadow:0 0 14px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.8);
+  }
+  .tarjeta-ap .nombre-ap{
+    display:block;font-family:'Great Vibes',cursive;font-style:normal;font-size:clamp(64px,13vw,104px);
+    color:var(--rosa-oscuro);line-height:1.1;margin-top:6px;
+    text-shadow:0 0 18px rgba(255,255,255,.95),0 2px 0 #fff;
+  }
+
+  /* Salida: todo rueda a la derecha y se desvanece */
+  #apertura.salir .rodar{
+    animation:rodarDerecha 1.3s cubic-bezier(.55,0,.85,.45) forwards;
+    animation-delay:var(--d,0s);
+  }
+  #apertura.salir .tarjeta-ap{animation:none;opacity:0;transition:opacity 1s ease .9s}
+  #apertura.salir .fondo-ap,#apertura.salir .velo-ap,#apertura.salir .pajaros{transition:opacity 1.2s ease .5s;opacity:0}
+  @keyframes rodarDerecha{
+    0%{transform:translateX(0) rotate(0);opacity:1}
+    70%{opacity:.6}
+    100%{transform:translateX(140vw) rotate(900deg);opacity:0}
+  }
+  @keyframes rodarTarjeta{
+    0%{transform:translateX(0) rotate(0);opacity:1}
+    100%{transform:translateX(140vw) rotate(540deg);opacity:0}
+  }
+  /* Entrada suave al cargar */
+  .tarjeta-ap{animation:entrar 1.4s ease .2s both}
+  @keyframes entrar{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+  /* ---------- Lluvia de brillitos (por encima de todo) ---------- */
+  #brillos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:101}
+
+  /* ---------- Música ---------- */
+  #musica{
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    width:58px;height:58px;border-radius:50%;cursor:pointer;
+    background:rgba(255,255,255,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid var(--vidrio-borde);box-shadow:0 8px 22px rgba(200,100,140,.35);
+    display:flex;align-items:center;justify-content:center;color:var(--rosa-oscuro);font-size:22px;transition:transform .3s;
+  }
+  #musica:hover{transform:scale(1.08)}
+  #musica.sonando{animation:latido 2.4s ease-in-out infinite}
+  @keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(233,143,174,.5)}50%{box-shadow:0 0 0 12px rgba(233,143,174,0)}}
+
+  /* ---------- Secciones y parallax ---------- */
+  section{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 22px;text-align:center}
+  .fondo{position:absolute;left:0;top:-15%;width:100%;height:130%;background-size:cover;background-position:center;will-change:transform;z-index:0}
+  .fondo.semi{opacity:.42}
+  .velo{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(255,248,243,.80), rgba(255,236,244,.74));z-index:1}
+  .contenido{position:relative;z-index:2;width:100%;max-width:900px;display:flex;flex-direction:column;align-items:center}
+
+  .pre{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--rosa-oscuro);font-weight:600}
+  .brillo-texto{
+    font-family:'Great Vibes',cursive;font-size:clamp(64px,12vw,112px);line-height:1;
+    background:linear-gradient(110deg,#b8893a 18%,#fff6d6 38%,#e9c77a 52%,#a77a2e 78%);
+    background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:brillo 4s linear infinite;filter:drop-shadow(0 2px 6px rgba(255,255,255,.8));
+  }
+  @keyframes brillo{to{background-position:250% center}}
+  .nombre{font-family:'Great Vibes',cursive;font-size:clamp(56px,10vw,96px);color:var(--rosa-oscuro);text-shadow:0 0 18px rgba(255,255,255,.9),0 2px 0 #fff;line-height:1}
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height:min(90vh,780px);
+    background:linear-gradient(160deg,#fff 0%,var(--rosa) 60%,#f0b3c8 100%);
+  }
+  #hero .fondo{background-image:url('assets/fondo-1.jpg')}
+  .portada{
+    position:relative;z-index:3;width:100%;max-width:520px;padding:54px 34px 46px;border-radius:44px;
+  }
+  .portada::before{
+    content:'';position:absolute;inset:12px;border-radius:34px;pointer-events:none;
+    border:1px solid rgba(224,185,106,.85);
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.25);
+  }
+  .portada .detalle{margin-top:16px;font-size:22px;font-style:italic;color:var(--vino)}
+  .divisor{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto;color:var(--oro);font-size:14px;width:70%}
+  .divisor::before,.divisor::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+  .divisor::after{background:linear-gradient(270deg,transparent,var(--oro))}
+
+  .pajaros-hero{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+  .pajaros-hero .pajaro{width:70px}
+  .pajaros-hero .p1,.pajaros-hero .p2,.pajaros-hero .p3{top:auto}
+  .pajaros-hero .p1{top:10%}
+  .pajaros-hero .p2{top:22%}
+  .pajaros-hero .p3{top:6%}
+
+  .indicador-scroll{
+    position:relative;z-index:3;margin-top:30px;
+    display:inline-flex;flex-direction:column;align-items:center;gap:4px;
+    padding:14px 28px;border-radius:40px;text-decoration:none;cursor:pointer;
+    font-family:'Montserrat',sans-serif;font-size:16px;font-weight:700;color:var(--vino);
+    transition:opacity .5s;
+  }
+  .indicador-scroll.oculto{opacity:0;pointer-events:none}
+  .indicador-scroll svg{width:30px;height:30px;animation:rebote 1.6s ease-in-out infinite}
+  @keyframes rebote{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* ---------- BIENVENIDA ---------- */
+  #bienvenida{background:linear-gradient(135deg,#fff 0%,#fde3ec 100%)}
+  .marco{
+    width:min(280px,66vw);aspect-ratio:3/4;margin:0 auto 34px;padding:12px;border-radius:200px 200px 22px 22px;
+    background:linear-gradient(160deg,rgba(255,255,255,.8),rgba(255,255,255,.3));
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--oro);box-shadow:0 22px 50px rgba(190,100,135,.32);
+  }
+  .marco img{width:100%;height:100%;object-fit:cover;border-radius:190px 190px 12px 12px;display:block;background:var(--rosa)}
+  h3.titulo{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(32px,5vw,48px);color:#b35d7c;margin-bottom:18px;letter-spacing:.02em}
+  p.texto{font-size:clamp(19px,2.4vw,23px);line-height:1.65;font-style:italic;margin-bottom:12px;max-width:620px}
+  .cita{font-size:18px;color:#b08497;margin-top:14px}
+  .panel{padding:40px 30px;border-radius:34px;width:100%;max-width:680px}
+
+  /* ---------- NUESTRO DÍA: bento ---------- */
+  #fecha{background:var(--crema)}
+  #fecha .fondo{background-image:url('assets/fondo-2.jpg')}
+  .bento{
+    display:grid;gap:16px;width:100%;margin-top:34px;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:118px;
+    grid-template-areas:
+      "foto1 foto1 fecha fecha"
+      "foto1 foto1 hora lugar"
+      "convivio convivio foto2 foto2";
+  }
+  .celda{border-radius:28px;padding:18px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;position:relative;overflow:hidden}
+  .celda .icono{font-size:26px;line-height:1}
+  .celda .n{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;color:#a84f72;line-height:1.1}
+  .celda .e{font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--texto)}
+  .a-foto1{grid-area:foto1;background-size:cover;background-position:center;justify-content:flex-end;padding:0;border-radius:34px;background-color:var(--rosa)}
+  .a-foto2{grid-area:foto2;background-size:cover;background-position:center;justify-content:flex-end;padding:0;border-radius:34px;background-color:var(--rosa)}
+  .a-fecha{grid-area:fecha}
+  .a-hora{grid-area:hora}
+  .a-lugar{grid-area:lugar}
+  .a-convivio{grid-area:convivio}
+  .a-foto1 .etiqueta,.a-foto2 .etiqueta{
+    margin:14px;padding:14px 18px;border-radius:22px;width:calc(100% - 28px);
+    display:flex;flex-direction:column;gap:2px;color:#fff;text-shadow:0 1px 6px rgba(120,40,70,.5);
+    background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.55);
+  }
+  .a-foto1 .etiqueta .n,.a-foto2 .etiqueta .n{color:#fff;font-size:30px}
+  .a-foto1 .etiqueta .e,.a-foto2 .etiqueta .e{color:#fff}
+
+  /* ---------- INFORMACIÓN DE LA IGLESIA ---------- */
+  #info{background:var(--rosa)}
+  #info .fondo{background-image:url('assets/fondo-3.jpg')}
+  .botones{display:flex;flex-direction:column;gap:16px;align-items:center;margin-top:28px;width:100%}
+  .boton{
+    display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+    font-family:'Montserrat',sans-serif;font-size:14px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+    padding:17px 30px;border-radius:50px;min-width:290px;justify-content:center;
+    background:rgba(255,255,255,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    color:var(--vino);border:1px solid var(--vidrio-borde);
+    box-shadow:0 10px 24px rgba(190,100,135,.25), inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .3s, box-shadow .3s;position:relative;overflow:hidden;
+  }
+  .boton::after{
+    content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,.9),transparent);
+    transform:skewX(-20deg);animation:reflejo 3.8s ease-in-out infinite;
+  }
+  .boton:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(190,100,135,.4)}
+  .boton.principal{background:linear-gradient(120deg,rgba(233,143,174,.95),rgba(216,96,127,.95));color:#fff;border-color:rgba(255,255,255,.6)}
+  .boton .emo{font-size:18px}
+
+  /* ---------- CIERRE ---------- */
+  #cierre{background:var(--crema)}
+  #cierre .fondo{background-image:url('assets/fondo-1.jpg')}
+  .firma{font-family:'Great Vibes',cursive;font-size:clamp(48px,8vw,80px);color:var(--rosa-oscuro);margin-top:16px;line-height:1.1}
+  .pie{margin-top:30px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:.3em;color:#b08497;text-transform:uppercase}
+
+  /* ---------- Fade al entrar ---------- */
+  .fade{opacity:0;transform:translateY(40px);transition:opacity 1.4s ease, transform 1.4s ease}
+  .fade.visible{opacity:1;transform:none}
+  .retardo-1{transition-delay:.2s}
+  .retardo-2{transition-delay:.45s}
+  .retardo-3{transition-delay:.7s}
+
+  /* ---------- Celular ---------- */
+  @media (max-width:600px){
+    .bento{
+      grid-template-columns:repeat(2,1fr);grid-auto-rows:110px;
+      grid-template-areas:
+        "foto1 foto1"
+        "fecha fecha"
+        "hora lugar"
+        "convivio convivio"
+        "foto2 foto2";
+    }
+    .a-foto1,.a-foto2{grid-auto-rows:auto}
+    .boton{min-width:0;width:100%}
+    .portada{padding:44px 22px 36px}
+    .tarjeta-ap{padding:44px 24px 36px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .fade{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Pantalla de inicio: al tocar, todo rueda a la derecha con brillitos -->
+<div id="apertura">
+  <div class="fondo-ap"></div>
+  <div class="velo-ap"></div>
+  <div class="pajaros" aria-hidden="true">
+    <svg class="pajaro p1" viewBox="0 0 70 40"><path class="ala" d="M5 22 Q18 4 35 20 Q52 4 65 22"/></svg>
+    <svg class="pajaro p2" viewBox="0 0 70 40"><path class="ala" d="M5 22 Q18 6 35 20 Q52 6 65 22"/></svg>
+    <svg class="pajaro p3" viewBox="0 0 70 40"><path class="ala" d="M5 22 Q18 2 35 20 Q52 2 65 22"/></svg>
+  </div>
+
+  <div class="tarjeta-ap" id="tarjeta-ap">
+    <p class="rodar pre-ap" style="--d:.05s">Estás invitado al bautizo de <span class="nombre-ap">Rosita</span></p>
+    <button class="rodar btn-abrir" id="btn-abrir" style="--d:.3s">Abrir la invitación</button>
+  </div>
+</div>
+
+<canvas id="brillos"></canvas>
+
+<button id="musica" aria-label="Pausar o reanudar la música" title="Música">♪</button>
+
+<!-- HERO: portada compacta -->
+<section id="hero">
+  <div class="fondo semi" data-velocidad="0.3"></div>
+
+  <div class="pajaros-hero" aria-hidden="true">
+    <svg class="pajaro p1" viewBox="0 0 70 40"><path class="ala" d="M5 22 Q18 4 35 20 Q52 4 65 22"/></svg>
+    <svg class="pajaro p2" viewBox="0 0 70 40"><path class="ala" d="M5 22 Q18 6 35 20 Q52 6 65 22"/></svg>
+    <svg class="pajaro p3" viewBox="0 0 70 40"><path class="ala" d="M5 22 Q18 2 35 20 Q52 2 65 22"/></svg>
+  </div>
+
+  <div class="contenido">
+    <div class="portada vidrio fade">
+      <p class="pre">Con la bendición de Dios</p>
+      <p class="brillo-texto" style="margin-top:6px">Bautizo</p>
+      <p class="nombre">Rosita</p>
+      <div class="divisor">✦</div>
+      <p class="detalle">Sábado 12 de junio de 2027 · 12:00 h</p>
+    </div>
+
+    <a class="indicador-scroll vidrio fade retardo-2" href="#bienvenida" id="indicador">
+      Desliza hacia abajo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- BIENVENIDA -->
+<section id="bienvenida">
+  <div class="fondo" data-velocidad="0.2"></div>
+  <div class="contenido">
+    <div class="marco fade">
+      <img src="assets/rosita.jpg" alt="Foto de Rosita">
+    </div>
+    <div class="panel vidrio fade retardo-1">
+      <h3 class="titulo">Con mucho amor te invitamos</h3>
+      <p class="texto">
+        Con alegría en el corazón, les compartimos que Rosita recibirá el sacramento del bautismo.
+        Queremos que este día especial esté lleno de la compañía de quienes más queremos.
+      </p>
+      <p class="cita">"Dejad que los niños vengan a mí" — Mateo 19:14</p>
+    </div>
+  </div>
+</section>
+
+<!-- NUESTRO DÍA: bento -->
+<section id="fecha">
+  <div class="fondo" data-velocidad="0.3"></div>
+  <div class="velo"></div>
+  <div class="contenido">
+    <p class="pre fade">Agenda del día</p>
+    <h3 class="titulo fade retardo-1" style="margin-bottom:0">Nuestro día</h3>
+
+    <div class="bento">
+      <div class="celda a-foto1 vidrio fade" style="background-image:url('assets/fondo-2.jpg')">
+        <div class="etiqueta">
+          <span class="e">Ceremonia y convivio</span>
+          <span class="n">Un día para Rosita</span>
+        </div>
+      </div>
+
+      <div class="celda a-fecha vidrio fade retardo-1">
+        <span class="icono">🌷</span>
+        <span class="e">Sábado</span>
+        <span class="n">12 de junio</span>
+        <span class="e">2027</span>
+      </div>
+
+      <div class="celda a-hora vidrio fade retardo-2">
+        <span class="icono">🕊️</span>
+        <span class="n">12:00 h</span>
+        <span class="e">Bautizo</span>
+      </div>
+
+      <div class="celda a-lugar vidrio fade retardo-2">
+        <span class="icono">📍</span>
+        <span class="n">Santa Rosa</span>
+        <span class="e">Parroquia</span>
+      </div>
+
+      <div class="celda a-convivio vidrio fade retardo-3">
+        <span class="icono">🥂</span>
+        <span class="n">14:00 h</span>
+        <span class="e">Convivio en familia</span>
+      </div>
+
+      <div class="celda a-foto2 vidrio fade retardo-3" style="background-image:url('assets/fondo-3.jpg')">
+        <div class="etiqueta">
+          <span class="e">Te esperamos</span>
+          <span class="n">Con amor</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFORMACIÓN DE LA IGLESIA -->
+<section id="info">
+  <div class="fondo" data-velocidad="0.25"></div>
+  <div class="velo" style="background:linear-gradient(to bottom, rgba(255,240,246,.72), rgba(255,226,236,.8))"></div>
+  <div class="contenido">
+    <div class="panel vidrio fade">
+      <p class="pre">Dónde será</p>
+      <h3 class="titulo" style="margin-top:10px">Parroquia de Santa Rosa de Lima</h3>
+      <p class="texto">Calle Principal #123, Centro</p>
+
+      <div class="botones">
+        <a class="boton principal fade retardo-1" href="https://maps.google.com/?q=Parroquia+Santa+Rosa+de+Lima" target="_blank" rel="noopener">
+          <span class="emo">📍</span> Cómo llegar
+        </a>
+        <a class="boton fade retardo-2" href="https://wa.me/520000000000?text=Confirmo%20mi%20asistencia%20al%20bautizo%20de%20Rosita" target="_blank" rel="noopener">
+          <span class="emo">💌</span> Confirmar asistencia
+        </a>
+        <a class="boton fade retardo-3" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Bautizo+de+Rosita&dates=20270612T180000Z/20270612T200000Z&details=Ceremonia+religiosa+de+bautizo" target="_blank" rel="noopener">
+          <span class="emo">📅</span> Agregar al calendario
+        </a>
+        <a class="boton fade retardo-3" href="#" onclick="return false">
+          <span class="emo">🎁</span> Mesa de regalos
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section id="cierre">
+  <div class="fondo semi" data-velocidad="0.2"></div>
+  <div class="velo"></div>
+  <div class="contenido">
+    <div class="panel vidrio fade">
+      <p class="texto">Tu presencia será el mejor regalo para Rosita.</p>
+      <p class="firma fade retardo-1">Con cariño, su familia</p>
+      <p class="pie fade retardo-2">Rosita · Bautizo · 2027</p>
+    </div>
+  </div>
+</section>
+
+<audio id="audio" src="assets/musica.mp3" loop preload="auto"></audio>
+
+<script>
+/* ==========  MÚSICA  ==========
+   Si existe assets/musica.mp3 suena ese archivo; si no, suena una melodía generada aquí.
+   El navegador exige un toque antes de reproducir sonido: por eso está el botón de inicio. */
+
+const btnMusica = document.getElementById('musica');
+const audioArchivo = document.getElementById('audio');
+let modo = 'archivo';     // 'sintesis' si no hay mp3
+let sonando = false;
+
+let ctx = null, timer = null, proximo = 0;
+const BLANCA = 0.5;
+const melodia = [
+  [659.25,1],[783.99,1],[880,2],[783.99,1],[659.25,1],[587.33,1],[523.25,2],
+  [659.25,1],[783.99,1],[880,1],[1046.5,1],[880,2],[783.99,2],
+  [659.25,1],[587.33,1],[523.25,2]
+];
+function tocarCiclo(t0){
+  let t = t0;
+  const master = ctx.createGain();
+  master.connect(ctx.destination);
+  for (const [f,d] of melodia){
+    const dur = d * BLANCA;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = f;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.16, t + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur * 0.95);
+    osc.connect(g).connect(master);
+    osc.start(t);
+    osc.stop(t + dur);
+    t += dur;
+  }
+  return t;
+}
+function programar(){
+  while (proximo < ctx.currentTime + 2) proximo = tocarCiclo(proximo);
+}
+function iniciarSintesis(){
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  ctx.resume();
+  proximo = ctx.currentTime + 0.2;
+  programar();
+  clearInterval(timer);
+  timer = setInterval(programar, 500);
+  sonando = true;
+  actualizarBoton();
+}
+function pausarSintesis(){
+  clearInterval(timer);
+  if (ctx) ctx.suspend();
+  sonando = false;
+  actualizarBoton();
+}
+function arrancar(){
+  if (sonando) return;
+  if (modo === 'archivo'){
+    audioArchivo.volume = 0.6;
+    audioArchivo.play().then(() => { sonando = true; actualizarBoton(); }).catch(() => {});
+  } else {
+    iniciarSintesis();
+  }
+}
+function pausar(){
+  if (modo === 'archivo'){
+    audioArchivo.pause();
+    sonando = false;
+    actualizarBoton();
+  } else {
+    pausarSintesis();
+  }
+}
+function actualizarBoton(){
+  btnMusica.classList.toggle('sonando', sonando);
+  btnMusica.textContent = sonando ? '♪' : '♫';
+}
+audioArchivo.addEventListener('error', () => { modo = 'sintesis'; });
+
+/* ---------- Inicio: rodar a la derecha + brillitos ---------- */
+const apertura = document.getElementById('apertura');
+const btnAbrir = document.getElementById('btn-abrir');
+let abriendo = false;
+
+btnAbrir.addEventListener('click', () => {
+  if (abriendo) return;
+  abriendo = true;
+  const r = btnAbrir.getBoundingClientRect();
+  estallar(r.left + r.width / 2, r.top + r.height / 2, 160);
+  lluvia(70);
+  arrancar();
+  apertura.classList.add('salir');
+  setTimeout(() => apertura.classList.add('oculta'), 1900);
+});
+
+// Primer toque en cualquier parte si la música aún no suena
+function alPrimerGesto(){
+  arrancar();
+  if (sonando){
+    for (const ev of ['pointerdown','keydown']) document.removeEventListener(ev, alPrimerGesto);
+  }
+}
+for (const ev of ['pointerdown','keydown']) document.addEventListener(ev, alPrimerGesto, { passive: true });
+
+btnMusica.addEventListener('click', () => { sonando ? pausar() : arrancar(); });
+
+/* ---------- Fade al entrar en pantalla ---------- */
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade').forEach(el => observador.observe(el));
+
+/* ---------- Parallax de fondos ---------- */
+const fondos = Array.from(document.querySelectorAll('.fondo[data-velocidad]'));
+function actualizarParallax(){
+  const vh = window.innerHeight;
+  fondos.forEach(f => {
+    const r = f.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const progreso = (r.top + r.height / 2 - vh / 2);
+    const v = parseFloat(f.dataset.velocidad);
+    f.style.transform = `translate3d(0, ${progreso * v * -0.5}px, 0)`;
+  });
+}
+window.addEventListener('scroll', () => {
+  requestAnimationFrame(actualizarParallax);
+  document.getElementById('indicador').classList.toggle('oculto', window.scrollY > 80);
+}, { passive: true });
+window.addEventListener('resize', actualizarParallax);
+actualizarParallax();
+
+/* ---------- Brillitos (lluvia y estallido) ---------- */
+const canvas = document.getElementById('brillos');
+const c2d = canvas.getContext('2d');
+let chispas = [];
+let estallidos = [];
+const colores = ['255,255,255', '255,226,150', '255,190,215', '224,185,106'];
+function ajustarCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+ajustarCanvas();
+window.addEventListener('resize', ajustarCanvas);
+
+/* Chispas blancas con piquitos. Caen con velocidad propia, se mueven de lado
+   y destellan cada una a su ritmo y con tamaños distintos. Todo va por tiempo real. */
+function crearChispa(arriba){
+  const s = 1.5 + Math.pow(Math.random(), 1.5) * 8;   // muchas chicas, algunas grandes
+  return {
+    x: Math.random() * canvas.width,
+    y: arriba ? Math.random() * canvas.height : -20 - Math.random() * 60,
+    s,
+    vy: 30 + Math.random() * 90,                         // px por segundo
+    amp: 6 + Math.random() * 16,
+    freq: 0.6 + Math.random() * 1.2,
+    fase: Math.random() * Math.PI * 2,
+    tw: 2 + Math.random() * 5,                           // velocidad del destello
+    twFase: Math.random() * Math.PI * 2
+  };
+}
+function lluvia(n){ for (let i = 0; i < n; i++) chispas.push(crearChispa(false)); }
+function estallar(x, y, n){
+  for (let i = 0; i < n; i++){
+    const a = Math.random() * Math.PI * 2;
+    const v = 2 + Math.random() * 8;
+    estallidos.push({
+      x, y,
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v - 3,
+      s: 3 + Math.random() * 6,
+      vida: 1
+    });
+  }
+}
+for (let i = 0; i < 90; i++) chispas.push(crearChispa(true));
+
+/* Piquito: estrella de cuatro puntas con centro brillante */
+/* PRUEBA: destello estilo XV (cruz + diagonales con halo) */
+function piquito(x, y, s, a){
+  if (s <= 0 || a <= 0) return;
+  c2d.save();
+  c2d.translate(x, y);
+  const grad = c2d.createRadialGradient(0, 0, 0, 0, 0, s * 2.2);
+  grad.addColorStop(0, `rgba(255,255,255,${a * 0.6})`);
+  grad.addColorStop(0.4, `rgba(255,255,255,${a * 0.35})`);
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  c2d.fillStyle = grad;
+  c2d.beginPath();
+  c2d.arc(0, 0, s * 2.2, 0, Math.PI * 2);
+  c2d.fill();
+
+  c2d.strokeStyle = `rgba(255,255,255,${a})`;
+  c2d.lineCap = 'round';
+  c2d.lineWidth = s * 0.13;
+  c2d.beginPath(); c2d.moveTo(0, -s * 1.9); c2d.lineTo(0, s * 1.9); c2d.stroke();
+  c2d.beginPath(); c2d.moveTo(-s * 1.9, 0); c2d.lineTo(s * 1.9, 0); c2d.stroke();
+
+  c2d.lineWidth = s * 0.07;
+  const d = s * 0.85;
+  c2d.beginPath(); c2d.moveTo(-d, -d); c2d.lineTo(d, d); c2d.stroke();
+  c2d.beginPath(); c2d.moveTo(d, -d); c2d.lineTo(-d, d); c2d.stroke();
+
+  c2d.fillStyle = `rgba(255,255,255,${a})`;
+  c2d.beginPath(); c2d.arc(0, 0, s * 0.2, 0, Math.PI * 2); c2d.fill();
+  c2d.restore();
+}
+
+let ultimo = performance.now();
+function dibujarBrillos(now){
+  const dt = Math.min(0.05, (now - ultimo) / 1000);   // segundos desde el último cuadro
+  ultimo = now;
+  const t = now / 1000;
+  c2d.clearRect(0, 0, canvas.width, canvas.height);
+
+  chispas.forEach(p => {
+    p.y += p.vy * dt;
+    p.x += Math.sin(t * p.freq + p.fase) * p.amp * dt;
+    if (p.y > canvas.height + 20) Object.assign(p, crearChispa(false));
+    const tw = 0.5 + 0.5 * Math.sin(t * p.tw + p.twFase);   // 0 a 1
+    const s = p.s * (0.4 + 0.6 * tw);                       // crece y se encoge
+    const a = 0.3 + 0.7 * tw;                               // se enciende y apaga
+    piquito(p.x, p.y, s, a);
+  });
+
+  estallidos = estallidos.filter(p => p.vida > 0);
+  estallidos.forEach(p => {
+    p.vx *= 0.985;
+    p.vy = p.vy * 0.985 + 0.12;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vida -= 0.012;
+    piquito(p.x, p.y, p.s * p.vida, p.vida);
+  });
+
+  requestAnimationFrame(dibujarBrillos);
+}
+requestAnimationFrame(dibujarBrillos);
+</script>
+</body>
+</html>

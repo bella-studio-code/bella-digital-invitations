@@ -15,7 +15,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Patricia & Adam — Wedding Invitation</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -851,12 +851,158 @@
     text-align: left;
   }
 }
+#goldRain,.crest,.mobile-only{display:none}
+@media all{
+ body{overflow-x:hidden}
+ section,footer,.rose-divider{overflow:clip;padding:68px max(5vw,16px);text-align:center}
+ .hero{isolation:isolate;justify-content:center;min-height:100vh;min-height:100svh;padding:72px 20px max(220px,32svh);background:radial-gradient(ellipse at 50% 40%,#53351f 0%,#291a10 52%,#130c08 100%)}
+ .hero:before{opacity:1;inset:14px;z-index:2;border:1px solid #efd69b88;box-shadow:0 0 0 5px #23130822,inset 0 0 0 4px #22160833,inset 0 0 0 5px #e7c17433;background:none;pointer-events:none}
+ .hero .date-image{position:absolute;inset:auto 0 0;width:100%;height:44%;margin:0;z-index:-1;opacity:1;transform:none;animation:fadePhoto 2.8s ease both;mask-image:linear-gradient(transparent,#000 48%);-webkit-mask-image:linear-gradient(transparent,#000 48%)}
+ .date-image img{width:100%;max-width:none;height:100%;object-fit:cover;object-position:center 53%;border-radius:0;animation:slowPhoto 6s ease-out both}
+ .date-image:after{content:"";position:absolute;inset:0;background:linear-gradient(#28170f99,transparent 48%,#180d07cc)}
+ #petals{display:none}
+ #music-btn{width:44px;height:44px;right:24px;top:max(24px,env(safe-area-inset-top));background:#351f11bb;border:1px solid #e8cf90aa;box-shadow:0 5px 22px #170b0544}
+ #music-btn svg{fill:#ffe8b3;width:19px}
+ #music-btn.playing{animation:halo 3s ease infinite}
+ .crest{display:block;width:114px;height:44px;margin:0 auto 14px;color:#f1d79c;animation:fadeUp 2s both}
+ .hero-badge{font-size:clamp(9px,2.6vw,12px);letter-spacing:.19em;color:#efd49a;margin:0 0 10px;animation-duration:1.6s}
+ .hero-invited{font-size:clamp(20px,5.7vw,29px);margin:0;color:#f7ead7;animation-duration:1.8s}
+ .hero .gold-line{margin:clamp(14px,2.5svh,25px) auto;width:52%;animation:unfold 2.1s both}
+ .hero-names{font-size:clamp(49px,14.5vw,84px);font-weight:400;line-height:1.02;color:#fffbef;letter-spacing:.025em;text-shadow:0 3px 26px #edbd6a44;animation:royal 2.25s .12s both}
+ .hero-names .and{font-size:0}
+ .hero-names .and:after{content:"&";font-size:clamp(32px,9vw,48px);color:#f6d58e;font-weight:400}
+ .hero-date{font-size:clamp(12px,3.4vw,17px);margin:0;letter-spacing:.14em;animation:fadeUp 1.7s .65s both}
+ .hero-location{font-size:clamp(16px,4.3vw,22px);letter-spacing:.04em;color:#fffaed;text-shadow:0 1px 8px #1b100b;animation:fadeUp 1.7s .82s both}
+ .scroll-hint{bottom:38px;font-size:0;color:#fff2cd;gap:7px}
+ .scroll-hint:before{content:"Toca para escuchar";font:10px Lato,sans-serif;letter-spacing:3px}
+ .music-used .scroll-hint:before{content:"Desliza"}
+ .scroll-hint:after{content:"";width:11px;height:11px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+ .section-title,.section-title.reveal{font-size:clamp(36px,10vw,52px);line-height:1.1;margin-bottom:34px!important;text-wrap:balance}
+ .section-label{letter-spacing:.23em;font-size:10px;line-height:1.6;color:#89621f}
+ .rose-text{font-size:clamp(23px,6.5vw,33px);line-height:1.45;text-wrap:balance}
+ .rose-text br{display:none}
+ .rose-text:before,.rose-text:after{content:"✦";display:block;color:#b68d45;font-size:19px;margin:14px}
+ .countdown-grid,.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:440px;margin-inline:auto;justify-items:center}
+ .countdown-item{min-width:0}
+ .countdown-separator{display:none}
+ .countdown-number{font-size:clamp(26px,8vw,42px)}
+ .countdown-label{font-size:clamp(8px,2.25vw,11px);letter-spacing:.07em;color:#886727}
+ .details-section,.rsvp-section{background:radial-gradient(ellipse at 0 25%,#55361f,transparent 64%),radial-gradient(ellipse at 100% 90%,#422816,transparent 58%),#1b100a}
+ .details-cards{gap:18px;max-width:440px;margin:auto;grid-template-columns:minmax(0,1fr)}
+ .detail-card{display:flex;justify-content:flex-start;gap:18px;border:1px solid #f5d38b55;border-radius:22px;padding:26px 6%;background:linear-gradient(125deg,#ffefcf1a,#ffefcf06);box-shadow:0 12px 24px #10070133,inset 0 1px #fff2}
+ .detail-card h3{color:#f3d497;letter-spacing:.22em;font-size:11px}
+ .detail-card p{font-size:19px;line-height:1.4}
+ .detail-card .highlight{font-weight:400;font-size:25px}
+ .detail-card .detail-icon{font-size:0;display:grid;place-items:center;width:51px;height:51px;border:1px solid #e9ce925c;border-radius:50%;color:#f7daa3}
+ .detail-icon svg{display:block;width:26px;height:26px}
+ .map-link>div:after{content:"Ver en Google Maps  ↗";display:block;color:#f1d18e;font-size:12px;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+ .timeline{max-width:390px}
+ .timeline:before{left:84px}
+ .timeline .timeline-item{display:grid;grid-template-columns:72px 24px 1fr;align-items:center;margin-bottom:0;padding:18px 0}
+ .timeline .timeline-item .timeline-time{display:block;text-align:right;padding:0 8px 0 0;font-size:18px}
+ .timeline-dot{margin:0 auto;width:10px;height:10px;transform:rotate(45deg);border-radius:2px}
+ .timeline .timeline-item .timeline-event{font-size:20px;padding:0 0 0 14px;text-align:left}
+ .swatch{width:clamp(38px,11vw,52px);height:auto;aspect-ratio:1;border:2px solid #fffc}
+ .swatch:after{font-size:clamp(9px,2.5vw,11px);letter-spacing:0}
+ .hotel-card{padding:36px 16px;border-radius:20px;overflow:hidden;box-shadow:0 15px 35px #62381615}
+ .hotel-name{font-size:clamp(23px,6vw,29px)}
+ .btn-group{display:grid;grid-template-columns:1fr;max-width:360px;margin:26px auto 0;gap:13px}
+ .btn{letter-spacing:.1em;font-size:12px;min-height:51px;justify-content:center;padding:14px 12px;border-radius:30px}
+ .btn-primary{background:linear-gradient(110deg,#c39749,#fae6b4,#cfaa5d)}
+ .btn:active{transform:scale(.96)}
+ .rsvp-deadline{font-size:18px;line-height:1.55;text-wrap:balance}
+ .rsvp-monogram{font-size:28vw;pointer-events:none}
+ .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:370px;margin:18px auto}
+ .footer-links a{padding:16px 0;color:#e7cd94;font-size:10px;letter-spacing:.14em}
+ .footer-bottom{color:#e5d4bdab;letter-spacing:1px}
+ #goldRain{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:100;pointer-events:none}
+ .modal{max-height:85dvh;overflow:auto}
+ @keyframes fadePhoto{from{opacity:0}to{opacity:1}}
+ @keyframes slowPhoto{from{transform:scale(1.17)}to{transform:none}}
+ @keyframes unfold{from{transform:scaleX(0)}to{transform:none}}
+ @keyframes royal{from{opacity:0;transform:translateY(54px) scale(.78)}to{opacity:1;transform:none}}
+ @keyframes halo{50%{box-shadow:0 0 0 7px #f5ce8120,0 0 25px #f2cd8666}}
+}
+@media (prefers-reduced-motion:no-preference){
+ .wedding-motion .reveal:not(.date-image){--y:clamp(72px,13vh,112px);opacity:0;transform:translate3d(var(--x,0px),var(--y),0) scale(.91);transition:transform 1.12s ease,opacity .94s ease}
+ .wedding-motion .reveal.above:not(.date-image){transform:translate3d(var(--x,0px),calc(-1 * var(--y)),0) scale(.91)}
+ .wedding-motion .reveal.visible:not(.date-image),.wedding-motion .reveal:focus-within:not(.date-image){opacity:1;transform:none;transition:transform 1.85s cubic-bezier(.19,.68,.22,1) var(--lag,0ms),opacity 1.32s ease var(--lag,0ms)}
+ .wedding-motion .section-title.reveal:not(.date-image){--y:66px;--lag:130ms}
+ .wedding-motion .section-label.reveal:not(.date-image){--y:40px}
+ .detail-card,.timeline-item{--x:-48px}
+ .detail-card:nth-child(even),.timeline-item:nth-child(even){--x:48px}
+ .section-title:after{content:"";display:block;height:1px;width:50%;margin:16px auto 0;background:linear-gradient(90deg,transparent,#bc934d,#eed4a1,#bc934d,transparent);transform:scaleX(0);transition:transform .6s}
+ .section-title.visible:after{transform:scaleX(1);transition:transform 1.6s ease .35s}
+ .visible :is(.swatch,.countdown-item,.btn){animation:royal 1.55s var(--delay,0s) both}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+ #goldRain,#petals{display:none}
+}
+
+/* Composición panorámica */
+@media (min-width:801px) {
+ section,footer,.rose-divider{padding:clamp(80px,8vw,128px) 6vw}
+ .hero{padding:76px 49% 105px 5%;background:radial-gradient(ellipse at 25% 45%,#4f341e 0%,#281a10 44%,#150e09 85%);cursor:pointer}
+ .hero:before{inset:22px}
+ .hero .date-image{inset:0 0 0 auto;width:62%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 46%);mask-image:linear-gradient(90deg,transparent 0%,#000 46%)}
+ .hero .date-image img{object-position:47% center}
+ .hero .date-image:after{background:linear-gradient(0deg,#1a0e07aa,transparent 34%,transparent 72%,#1a0e0766),linear-gradient(90deg,#24150766,transparent 65%)}
+ .hero-badge{font-size:clamp(10px,.87vw,14px);letter-spacing:.26em}
+ .hero-invited{font-size:clamp(23px,2.2vw,36px)}
+ .hero-names{font-size:clamp(60px,min(7.35vw,11vh),118px)}
+ .hero-names .and:after{font-size:clamp(34px,5vh,58px)}
+ .hero-date{font-size:clamp(14px,1.22vw,21px)}
+ .hero-location{font-size:clamp(18px,1.55vw,26px)}
+ .hero .gold-line{max-width:280px;margin:clamp(15px,2.2vh,30px) auto}
+ .scroll-hint{left:28%;bottom:48px}
+ .scroll-hint:before{content:"Clic para escuchar"}
+ .music-used .scroll-hint:before{content:"Explora la invitación"}
+ #music-btn{right:42px;top:42px;width:52px;height:52px}
+ .section-title.reveal{font-size:clamp(48px,4.6vw,72px);margin-bottom:52px!important}
+ .section-label{font-size:12px;letter-spacing:.32em}
+ .rose-text{max-width:800px}
+ .countdown-grid{max-width:700px}
+ .countdown-number{font-size:clamp(44px,4vw,68px)}
+ .countdown-label{font-size:12px;letter-spacing:.16em}
+ .details-cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1080px;gap:clamp(14px,2vw,30px)}
+ .detail-card{aspect-ratio:auto;flex-direction:column;text-align:center;padding:42px 14px 32px;gap:22px;--x:0px}
+ .detail-card:first-child{--x:-52px}
+ .details-cards .detail-card:nth-child(2){--x:0px;--lag:145ms}
+ .details-cards .detail-card:last-child{--x:52px;--lag:290ms}
+ .detail-card .detail-icon{margin:0;width:62px;height:62px;transition:transform .5s ease,background .5s ease}
+ .detail-card:hover .detail-icon{transform:scale(1.1);background:#e8cf9022}
+ .detail-card h3{margin-bottom:16px}
+ .detail-card p{font-size:21px}
+ .timeline{max-width:680px}
+ .timeline:before{left:50%}
+ .timeline .timeline-item{grid-template-columns:1fr 36px 1fr;padding:23px 0}
+ .timeline .timeline-item .timeline-time{font-size:25px;padding:0 20px}
+ .timeline .timeline-item .timeline-event{padding:0 20px;font-size:25px}
+ .timeline .timeline-item:nth-child(odd) .timeline-time{grid-area:1/3;text-align:left}
+ .timeline .timeline-item:nth-child(odd) .timeline-event{grid-area:1/1;text-align:right}
+ .timeline .timeline-dot{grid-area:1/2}
+ .swatches{max-width:480px}
+ .swatch{width:66px}
+ .hotel-card{max-width:540px;padding:48px 30px}
+ .hotel-name{font-size:34px}
+ .btn{padding-inline:22px}
+ .btn-group{max-width:850px;grid-template-columns:1.25fr 1fr 1fr;gap:18px;margin-top:38px}
+ .btn-group .btn{padding-inline:10px}
+ .btn:hover{box-shadow:0 5px 24px #edc47830}
+ .rsvp-monogram{font-size:clamp(130px,20vw,320px)}
+ .rsvp-deadline{font-size:21px}
+ .footer-links{grid-template-columns:repeat(4,1fr);max-width:640px}
+ .footer-links a{font-size:12px}
+}
 </style>
 </head>
 <body>
+<canvas id="goldRain" aria-hidden="true"></canvas>
 
 <!-- Audio (se conecta a una fuente libre de derechos) -->
-<audio id="wedding-music" loop>
+<audio id="wedding-music" loop preload="auto" autoplay>
   <source src="c.mp3" type="audio/mpeg">
 </audio>
 
@@ -871,6 +1017,12 @@
   <!-- Petals -->
   <div id="petals"></div>
 
+  <svg class="crest" aria-hidden="true" viewBox="0 0 120 46" fill="none" stroke="currentColor">
+<g id="leaf"><path d="M54 36Q25 38 5 12M15 23Q7 23 2 17Q11 16 15 23M22 28Q14 17 18 10Q24 17 22 28M32 33Q22 35 16 30Q24 26 32 33M38 34Q28 26 31 19Q38 23 38 34M47 36Q39 42 32 39Q38 34 47 36"/></g>
+<use href="#leaf" transform="translate(120 0) scale(-1 1)"/>
+<circle cx="54" cy="22" r="10"/><circle cx="66" cy="22" r="10"/>
+<path fill="currentColor" d="M60 0Q60 6 65 7Q60 8 60 14Q60 8 55 7Q60 6 60 0M60 35l3 4-3 4-3-4z"/>
+</svg>
   <p class="hero-badge">☙ Junto a nuestras familias ❧</p>
   <p class="hero-invited"> Estás cordialmente invitado</p>
 
@@ -939,15 +1091,15 @@
 <div class="details-cards">
 
   <div class="detail-card reveal">
-    <span class="detail-icon">🕊️</span>
+    <span class="detail-icon">🕊️<svg class="mobile-only" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10H21M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
     <div>
       <h3>Fecha</h3>
-      <p>Domingo<br><span class="highlight">26</span> Noviembre 2026</p>
+      <p>Jueves<br><span class="highlight">26</span> Noviembre 2026</p>
     </div>
   </div>
 
   <div class="detail-card reveal">
-    <span class="detail-icon">🕐</span>
+    <span class="detail-icon">🕐<svg class="mobile-only" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg></span>
     <div>
       <h3>Horario</h3>
       <p>Recepción inicia a las<br><span class="highlight">3:00 PM</span></p>
@@ -957,7 +1109,7 @@
   <a href="https://maps.app.goo.gl/o4mWoVChsjEvm2eA8"
      target="_blank"
      class="detail-card map-link reveal">
-    <span class="detail-icon">📍</span>
+    <span class="detail-icon">📍<svg class="mobile-only" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M12 22Q4 14 4 10a8 8 0 1 1 16 0Q20 14 12 22Z"/><circle cx="12" cy="10" r="3"/></svg></span>
     <div>
       <h3>Lugar</h3>
       <p>
@@ -1144,25 +1296,146 @@ for (let i = 0; i < 20; i++) {
 const audio = document.getElementById('wedding-music');
 const btn = document.getElementById('music-btn');
 audio.volume = 0.4;
-
+const gestures = ["click","touchend","keydown"];
+function disarmMusic() {
+  for (const type of gestures) document.removeEventListener(type, tryMusic, true);
+}
+function syncMusic() {
+  const active = !audio.paused;
+  btn.classList.toggle("playing", active);
+  btn.title = active ? "Pausar música" : "Reproducir música";
+  btn.setAttribute("aria-label",btn.title);
+  document.body.classList.toggle("music-used",active);
+  if (active) disarmMusic();
+}
+function tryMusic(event) {
+  if (event && btn.contains(event.target)) return;
+  if (audio.paused) audio.play().catch(syncMusic);
+}
 function toggleMusic() {
-  if (audio.paused) {
-    audio.play().then(() => btn.classList.add('playing')).catch(() => {});
-  } else {
-    audio.pause();
-    btn.classList.remove('playing');
+  disarmMusic();
+  audio.autoplay = false;
+  if (audio.paused) tryMusic();
+  else audio.pause();
+}
+for (const type of gestures) document.addEventListener(type, tryMusic, {capture:true,passive:true});
+audio.addEventListener("playing",syncMusic);
+audio.addEventListener("pause",syncMusic);
+syncMusic();
+tryMusic();
+
+const mobile = matchMedia('(max-width:800px)');
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const elements = [...document.querySelectorAll('.reveal:not(.date-image)')];
+const photo = document.querySelector('.date-image');
+const footerRSVP = document.querySelector('.footer-links a:last-child');
+const formLink = document.querySelector('.rsvp-section .btn-primary');
+
+const canvas = document.getElementById('goldRain');
+const ctx = canvas.getContext('2d');
+let width,height,drops=[],bursts=[],frame=0,last=0,queued=false;
+function stage(){
+  queued=false;
+  if(still.matches)return;
+  const h=innerHeight, y=scrollY, end=document.documentElement.scrollHeight-y-h<12;
+  const states=elements.map(el=>{
+    let top=-y;
+    for(let n=el;n;n=n.offsetParent)top+=n.offsetTop+(n.offsetParent?.clientTop||0);
+    const margin=h*(el.classList.contains('visible') ? .135 : .225);
+    if(top+el.offsetHeight<margin && y>0)return 'above';
+    if(top>h-margin && !end)return 'below';
+    return 'visible';
+  });
+  elements.forEach((el,i)=>{
+    el.classList.toggle('above',states[i]==='above');
+    el.classList.toggle('visible',states[i]==='visible');
+  });
+}
+function schedule(){
+  if(!queued && !still.matches){queued=true;requestAnimationFrame(stage)}
+}
+function sizeRain(){
+  if(!ctx||still.matches)return;
+  const d=Math.min(devicePixelRatio||1,mobile.matches?1.6:1.25);
+  width=innerWidth;height=innerHeight;
+  canvas.width=width*d;canvas.height=height*d;
+  ctx.setTransform(d,0,0,d,0,0);
+  const count=mobile.matches?Math.min(110,Math.ceil(width/4.5)):Math.min(235,Math.round(width/8+height/27));
+  if(drops.length!==count)drops=Array.from({length:count},(_,i)=>({
+    x:Math.random(),y:Math.random(),v:19+Math.random()*43,
+    r:i%4? .65+Math.random() : 2.4+Math.random()*4.3,
+    phase:Math.random()*6.28, speed:1.4+Math.random()*2.6
+  }));
+}
+function diamond(x,y,r,a){
+  ctx.globalAlpha=a;
+  if(r<1.8){
+    ctx.fillStyle='#e7bd69';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();return;
+  }
+  ctx.save();ctx.translate(x,y);ctx.scale(r,r);
+  ctx.fillStyle='#ffe3a0';ctx.shadowColor='#efaf45';ctx.shadowBlur=6;
+  ctx.beginPath();ctx.moveTo(0,-1.45);
+  ctx.quadraticCurveTo(.08,-.12,1,0);ctx.quadraticCurveTo(.08,.12,0,1.45);
+  ctx.quadraticCurveTo(-.08,.12,-1,0);ctx.quadraticCurveTo(-.08,-.12,0,-1.45);
+  ctx.fill();ctx.fillStyle='#fff';ctx.fillRect(-.16,-.16,.32,.32);ctx.restore();
+}
+function rain(t){
+  frame=0;
+  if(still.matches||document.hidden||!ctx)return;
+  frame=requestAnimationFrame(rain);
+  if(t-last<26)return;
+  const dt=Math.min(.07,(t-last)/1000);last=t;
+  ctx.clearRect(0,0,width,height);
+  for(const p of drops){
+    p.y+=dt*p.v/height;
+    if(p.y>1.03){p.y=-.02;p.x=Math.random()}
+    const pulse=(1+Math.sin(t*.001*p.speed+p.phase))/2;
+    diamond(p.x*width+Math.sin(t*.0008+p.phase)*16,p.y*height,p.r*(.62+.38*pulse),.15+.75*pulse*pulse);
+  }
+  bursts=bursts.filter(p=>t-p.time<950);
+  for(const b of bursts){
+    const u=Math.max(0,(t-b.time)/950),k=1-(1-u)**3;
+    diamond(b.x+k*b.dx,b.y+k*b.dy+u*u*38,b.r*(1-u*.65),1-u);
   }
 }
+function resume(){
+  cancelAnimationFrame(frame);frame=0;
+  if(ctx && !still.matches&&!document.hidden)frame=requestAnimationFrame(rain);
+  else if(ctx)ctx.clearRect(0,0,width||0,height||0);
+}
+document.addEventListener('click',e=>{
+  if(still.matches||!e.target.closest('a,button,.hero,.detail-card,.swatch'))return;
+  for(let i=0;i<16;i++){
+    const a=Math.PI*i/8,v=26+Math.random()*60;
+    bursts.push({x:e.clientX,y:e.clientY,dx:v*Math.cos(a),dy:v*Math.sin(a),r:2+Math.random()*5,time:performance.now()});
+  }
+  bursts=bursts.slice(-64);
+});
+function layout(){
 
-// ===== SCROLL REVEAL =====
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.15 });
+  document.body.classList.toggle('wedding-motion',!still.matches);
+  for(const el of [...elements,photo]){
+    el.classList.remove('above');
+    el.classList.toggle('visible',still.matches||el===photo);
 
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
+  }
+  footerRSVP.href=formLink.href;
+  footerRSVP.onclick=null;
+  footerRSVP.target='_blank';
+  footerRSVP.rel='noopener';
+  sizeRain();resume();schedule();
+}
+document.querySelectorAll('.swatches,.countdown-grid,.btn-group').forEach(group=>{
+  group.querySelectorAll('.swatch,.countdown-item,.btn').forEach((el,i)=>el.style.setProperty('--delay',i*145+'ms'));
+});
+document.querySelectorAll('.timeline-item').forEach((el,i)=>el.style.setProperty('--lag',i%3*95+'ms'));
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',()=>{sizeRain();schedule()});
+addEventListener('pageshow',schedule);
+document.addEventListener('visibilitychange',resume);
+for(const q of [mobile,still])q.addEventListener?q.addEventListener('change',layout):q.addListener(layout);
+if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+layout();
 // ===== RSVP MODAL =====
 function openRSVP() {
   document.getElementById('rsvp-modal').classList.add('active');
@@ -1193,7 +1466,7 @@ document.addEventListener('keydown', e => {
 });
 </script>
 <script>
-const targetDate = new Date("2026-05-10T00:00:00").getTime();
+const targetDate = new Date("2026-11-26T14:00:00-06:00").getTime();
 
 const daysEl = document.getElementById("cd-days");
 const hoursEl = document.getElementById("cd-hours");
